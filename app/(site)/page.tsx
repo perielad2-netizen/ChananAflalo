@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { InquiryForm } from "@/components/site/inquiry-form";
 import { Portrait } from "@/components/site/portrait";
-import { SeriesCard, seriesDuration } from "@/components/site/series-card";
+import { SeriesCard, seriesCover, seriesDuration } from "@/components/site/series-card";
 import { getHubPages, listChildPages, listPublishedArticles, listPublishedQuestions } from "@/lib/content";
 import { listFeaturedSeries, listRecentPublicLessons, mediaByIds } from "@/lib/lessons";
 import { formatDate } from "@/lib/format";
@@ -135,7 +135,7 @@ export default async function HomePage() {
               <ul className="mt-8 grid gap-5 md:grid-cols-3">
                 {featuredSeries.map((item) => (
                   <li key={item.id}>
-                    <SeriesCard href={`/שיעורי-תורה/${item.slug}`} title={item.title} summary={item.summary} category={item.category?.name ?? ""} count={item.lessons.length} duration={seriesDuration(item.lessons)} image={item.coverMediaId && lessonCovers.get(item.coverMediaId) ? `/media/${item.coverMediaId}` : ""} />
+                    <SeriesCard href={`/שיעורי-תורה/${item.slug}`} title={item.title} summary={item.summary} category={item.category?.name ?? ""} count={item.lessons.length} duration={seriesDuration(item.lessons)} image={seriesCover(item.coverMediaId && lessonCovers.get(item.coverMediaId) ? `/media/${item.coverMediaId}` : "", item.lessons[0]?.youtubeId)} />
                   </li>
                 ))}
               </ul>

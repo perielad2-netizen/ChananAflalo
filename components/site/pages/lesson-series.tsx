@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/lessons/player";
-import { SeriesCard, seriesDuration } from "@/components/site/series-card";
+import { CoverImage } from "@/components/site/cover-image";
+import { SeriesCard, seriesCover, seriesDuration } from "@/components/site/series-card";
 import { getCurrentAdmin } from "@/lib/auth";
 import { formatDate, formatDuration } from "@/lib/format";
 import { getSeriesBySlug, listRelatedSeries, mediaByIds } from "@/lib/lessons";
 import { renderMarkdown } from "@/lib/markdown";
+import { youtubeThumbnailUrl } from "@/lib/youtube";
 import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
@@ -56,9 +58,12 @@ export default async function LessonSeriesPage({
   const next = index >= 0 ? lessons[index + 1] : null;
   const body = series.body.trim() ? renderMarkdown(series.body) : "";
   const notes = selected?.notes.trim() ? renderMarkdown(selected.notes) : "";
+  const cover = series.coverMediaId && media.get(series.coverMediaId)
+    ? `/media/${series.coverMediaId}`
+    : youtubeThumbnailUrl(lessons.find((lesson) => lesson.status === "PUBLISHED")?.youtubeId ?? lessons[0]?.youtubeId ?? "");
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-10">
+    <main id="series-top" className="mx-auto max-w-6xl scroll-mt-32 px-5 pb-12 pt-5">
       {preview ? <p className="mb-6 border border-gold/40 bg-gold/15 px-4 py-3 text-center text-sm">תצוגה מקדימה למנהל. תוכן בטיוטה אינו גלוי לציבור.</p> : null}
       <nav className="text-sm text-muted" aria-label="מיקום">
         <Link href="/">דף הבית</Link>
@@ -68,10 +73,10 @@ export default async function LessonSeriesPage({
         <Link href={`/שיעורי-תורה/${series.slug}`}>{series.title}</Link>
         {selected && lessonSlug ? <span> / {selected.title}</span> : null}
       </nav>
-      <header className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <header className="mt-4 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_16rem]">
         <div>
           {series.category ? <p className="text-sm text-gold-deep">{series.category.name}</p> : null}
-          <h1 className="mt-2 font-serif text-4xl text-navy sm:text-5xl">{series.title}</h1>
+          <h1 className="mt-2 font-serif text-3xl text-navy sm:text-4xl">{series.title}</h1>
           {series.summary ? <p className="mt-4 text-lg leading-8">{series.summary}</p> : null}
           <p className="mt-4 text-sm text-muted">
             {lessons.length === 1 ? "שיעור אחד זמין" : `${lessons.length} שיעורים זמינים`}
@@ -79,13 +84,14 @@ export default async function LessonSeriesPage({
           </p>
           {body ? <div className="prose-site mt-6 leading-8" dangerouslySetInnerHTML={{ __html: body }} /> : null}
         </div>
-        {series.coverMediaId && media.get(series.coverMediaId) ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={`/media/${series.coverMediaId}`} alt="" className="aspect-video w-full object-cover" />
+        {cover ? (
+          <div className="aspect-video w-full bg-navy">
+            <CoverImage src={cover} />
+          </div>
         ) : null}
       </header>
 
-      <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="mt-6 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_18rem] lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
           {selected ? (
             <>
@@ -139,7 +145,7 @@ export default async function LessonSeriesPage({
           <ul className="mt-6 grid gap-5 md:grid-cols-3">
             {related.map((item) => (
               <li key={item.id}>
-                <SeriesCard href={`/שיעורי-תורה/${item.slug}`} title={item.title} summary={item.summary} category={item.category?.name ?? ""} count={item.lessons.length} duration={seriesDuration(item.lessons)} image={item.coverMediaId && media.get(item.coverMediaId) ? `/media/${item.coverMediaId}` : ""} />
+                <SeriesCard href={`/שיעורי-תורה/${item.slug}`} title={item.title} summary={item.summary} category={item.category?.name ?? ""} count={item.lessons.length} duration={seriesDuration(item.lessons)} image={seriesCover(item.coverMediaId && media.get(item.coverMediaId) ? `/media/${item.coverMediaId}` : "", item.lessons[0]?.youtubeId)} />
               </li>
             ))}
           </ul>

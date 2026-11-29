@@ -49,14 +49,8 @@ export function SeriesForm({ series, categories }: { series: SeriesDraft | null;
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [dirty]);
 
-  return (
-    <form action={action} encType="multipart/form-data" className="space-y-5" onInput={() => setDirty(true)}>
-      {series ? <input type="hidden" name="id" value={series.id} /> : null}
-      {state.message ? (
-        <p role={state.ok ? "status" : "alert"} className={state.ok ? "border border-teal/30 bg-teal-soft px-4 py-3 text-sm" : "border border-danger/30 bg-white px-4 py-3 text-sm text-danger"}>
-          {state.message}
-        </p>
-      ) : null}
+  const fields = (
+    <>
       <label className="block">
         <span className="text-sm text-navy">שם סדרת השיעורים</span>
         <input name="title" required minLength={2} maxLength={180} defaultValue={series?.title ?? ""} className="mt-2 h-11 w-full border border-line bg-white px-3" />
@@ -116,6 +110,25 @@ export function SeriesForm({ series, categories }: { series: SeriesDraft | null;
           <textarea name="seoDescription" rows={3} maxLength={300} defaultValue={series?.seoDescription ?? ""} className="mt-2 w-full border border-line bg-white px-3 py-2 leading-7" />
         </label>
       </fieldset>
+    </>
+  );
+
+  return (
+    <form action={action} encType="multipart/form-data" className="space-y-5" onInput={() => setDirty(true)}>
+      {series ? <input type="hidden" name="id" value={series.id} /> : null}
+      {state.message ? (
+        <p role={state.ok ? "status" : "alert"} className={state.ok ? "border border-teal/30 bg-teal-soft px-4 py-3 text-sm" : "border border-danger/30 bg-white px-4 py-3 text-sm text-danger"}>
+          {state.message}
+        </p>
+      ) : null}
+      {series ? (
+        <details className="border border-line bg-white p-4">
+          <summary className="cursor-pointer text-navy">הגדרות הסדרה</summary>
+          <div className="mt-5 space-y-5">{fields}</div>
+        </details>
+      ) : (
+        fields
+      )}
       <div className="flex flex-wrap gap-3">
         <button name="intent" value="draft" disabled={pending} className="h-11 border border-navy px-4 text-navy disabled:opacity-70">{pending ? "שומר…" : "שמירת טיוטה"}</button>
         <button name="intent" value="publish" disabled={pending} className="h-11 bg-navy px-4 text-ivory disabled:opacity-70">{pending ? "שומר…" : "שמירה ופרסום"}</button>

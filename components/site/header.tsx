@@ -37,7 +37,7 @@ export function Header({ items, siteName, subtitle, showInquiry = true }: { item
         <Link href="/" className="shrink-0" aria-label={`${siteName}, ${subtitle}`}>
           {/* The supplied lockup already contains the name and subtitle. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-given-horizontal.png" alt="" className="h-16 w-auto sm:h-24" />
+          <img src="/brand/logo-given-horizontal.png" alt="" className="block h-14 w-auto sm:h-20" />
         </Link>
         <nav className="ms-auto hidden items-center gap-4 min-[1180px]:flex" aria-label="ניווט ראשי">
           {items.map((item) => {

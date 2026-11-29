@@ -1,5 +1,11 @@
 import Link from "next/link";
+import { CoverImage } from "@/components/site/cover-image";
 import { formatDuration } from "@/lib/format";
+import { youtubeThumbnailUrl } from "@/lib/youtube";
+
+export function seriesCover(uploaded: string, youtubeId?: string) {
+  return uploaded || youtubeThumbnailUrl(youtubeId ?? "");
+}
 
 export function seriesDuration(lessons: { durationSeconds: number | null }[]) {
   if (lessons.length === 0) return "";
@@ -28,10 +34,7 @@ export function SeriesCard({
   return (
     <article className="flex h-full flex-col border border-line bg-white">
       <div className="aspect-video bg-navy">
-        {image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt="" className="size-full object-cover" />
-        ) : <div className="flex size-full items-center justify-center font-serif text-xl text-ivory">שיעור</div>}
+        <CoverImage src={image} />
       </div>
       <div className="flex flex-1 flex-col p-5">
         {category ? <p className="text-sm text-gold-deep">{category}</p> : null}

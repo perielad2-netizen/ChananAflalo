@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SeriesCard, seriesDuration } from "@/components/site/series-card";
+import { SeriesCard, seriesCover, seriesDuration } from "@/components/site/series-card";
 import { formatDate, formatDuration } from "@/lib/format";
 import { listLessonCategories, listPublicSeries, listRecentPublicLessons, mediaByIds } from "@/lib/lessons";
 import { getSettings } from "@/lib/settings";
@@ -43,7 +43,7 @@ export default async function LessonsLibraryPage({ searchParams }: { searchParam
   if (category) filters.set("category", category);
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-14">
+    <main className="mx-auto max-w-6xl px-5 pb-12 pt-6">
       <p className="text-sm text-gold-deep"><Link href="/">דף הבית</Link> / שיעורי תורה</p>
       <h1 className="mt-4 text-center font-serif text-4xl text-navy sm:text-5xl">{settings.lessonsTitle}</h1>
       {settings.lessonsSubtitle ? <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-8">{settings.lessonsSubtitle}</p> : null}
@@ -80,7 +80,7 @@ export default async function LessonsLibraryPage({ searchParams }: { searchParam
               <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {featured.map((item) => (
                   <li key={item.id}>
-                    <SeriesCard href={`/שיעורי-תורה/${item.slug}`} title={item.title} summary={item.summary} category={item.category?.name ?? ""} count={item.lessons.length} duration={seriesDuration(item.lessons)} image={item.coverMediaId && covers.get(item.coverMediaId) ? `/media/${item.coverMediaId}` : ""} />
+                    <SeriesCard href={`/שיעורי-תורה/${item.slug}`} title={item.title} summary={item.summary} category={item.category?.name ?? ""} count={item.lessons.length} duration={seriesDuration(item.lessons)} image={seriesCover(item.coverMediaId && covers.get(item.coverMediaId) ? `/media/${item.coverMediaId}` : "", item.lessons[0]?.youtubeId)} />
                   </li>
                 ))}
               </ul>
@@ -91,7 +91,7 @@ export default async function LessonsLibraryPage({ searchParams }: { searchParam
             <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {catalog.map((item) => (
                 <li key={item.id}>
-                  <SeriesCard href={`/שיעורי-תורה/${item.slug}`} title={item.title} summary={item.summary} category={item.category?.name ?? ""} count={item.lessons.length} duration={seriesDuration(item.lessons)} image={item.coverMediaId && covers.get(item.coverMediaId) ? `/media/${item.coverMediaId}` : ""} />
+                  <SeriesCard href={`/שיעורי-תורה/${item.slug}`} title={item.title} summary={item.summary} category={item.category?.name ?? ""} count={item.lessons.length} duration={seriesDuration(item.lessons)} image={seriesCover(item.coverMediaId && covers.get(item.coverMediaId) ? `/media/${item.coverMediaId}` : "", item.lessons[0]?.youtubeId)} />
                 </li>
               ))}
             </ul>

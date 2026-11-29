@@ -8,17 +8,17 @@ export function Footer({ settings, items, channels }: { settings: Settings; item
   const whatsapp = channels.whatsapp ? whatsappHref(channels.whatsapp) : "";
   return (
     <footer className="bg-navy text-ivory">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <div className="inline-block bg-ivory px-4 py-4">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-6 px-5 py-8 sm:py-14 lg:grid-cols-4 lg:gap-10">
+        <div className="col-span-2 lg:col-span-1">
+          <div className="inline-block bg-ivory px-3 py-3 sm:px-4 sm:py-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo-given-vertical.png" alt={settings.siteName} className="h-40 w-auto" />
+            <img src="/brand/logo-given-vertical.png" alt={settings.siteName} className="h-24 w-auto sm:h-40" />
           </div>
-          <p className="mt-5 max-w-xs text-sm leading-7 text-ivory/80">{settings.tagline}</p>
+          <p className="mt-3 max-w-xs text-sm leading-6 text-ivory/80 sm:mt-5 sm:leading-7">{settings.tagline}</p>
         </div>
         <div>
           <h2 className="font-serif text-lg">ניווט</h2>
-          <ul className="mt-4 space-y-2 text-sm text-ivory/80">
+          <ul className="mt-2 space-y-1 text-sm text-ivory/80 sm:mt-4 sm:space-y-2">
             {items.map((item) => (
               <li key={item.href}>
                 <Link className="hover:text-ivory" href={item.href}>
@@ -30,7 +30,7 @@ export function Footer({ settings, items, channels }: { settings: Settings; item
         </div>
         <div>
           <h2 className="font-serif text-lg">תחומים</h2>
-          <ul className="mt-4 space-y-2 text-sm text-ivory/80">
+          <ul className="mt-2 space-y-1 text-sm text-ivory/80 sm:mt-4 sm:space-y-2">
             <li><Link className="hover:text-ivory" href="/בית-ההוראה">בית ההוראה</Link></li>
             <li><Link className="hover:text-ivory" href="/הלכה-ורפואה">הלכה ורפואה</Link></li>
             <li><Link className="hover:text-ivory" href="/בית-הדין">בית הדין</Link></li>
@@ -38,7 +38,7 @@ export function Footer({ settings, items, channels }: { settings: Settings; item
         </div>
         <div>
           <h2 className="font-serif text-lg">יצירת קשר</h2>
-          <ul className="mt-4 space-y-2 text-sm text-ivory/80">
+          <ul className="mt-2 space-y-1 text-sm text-ivory/80 sm:mt-4 sm:space-y-2">
             {channels.phone ? <li><a href={`tel:${channels.phone}`}>טלפון {channels.phone}</a></li> : null}
             {channels.email ? <li><a href={`mailto:${channels.email}`}>{channels.email}</a></li> : null}
             {whatsapp ? <li><a href={whatsapp}>וואטסאפ</a></li> : null}
@@ -49,7 +49,7 @@ export function Footer({ settings, items, channels }: { settings: Settings; item
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 text-xs text-ivory/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-4 text-xs text-ivory/70 sm:flex-row sm:items-center sm:justify-between sm:py-5">
           <p>© {jerusalemYear()} {settings.siteName}</p>
           <ul className="flex flex-wrap gap-4">
             <li><Link href="/מדיניות-פרטיות">מדיניות פרטיות</Link></li>
@@ -57,7 +57,7 @@ export function Footer({ settings, items, channels }: { settings: Settings; item
             <li><Link href="/הצהרת-נגישות">הצהרת נגישות</Link></li>
           </ul>
         </div>
-        <p className="mx-auto max-w-6xl px-5 pb-6 text-xs leading-6 text-ivory/60">{settings.footerNote}</p>
+        <p className="mx-auto max-w-6xl px-5 pb-4 text-xs leading-5 text-ivory/60 sm:pb-6 sm:leading-6">{settings.footerNote}</p>
       </div>
     </footer>
   );

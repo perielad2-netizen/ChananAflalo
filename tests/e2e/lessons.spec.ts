@@ -152,9 +152,20 @@ test("administrator manages a torah lesson series without a rebuild", async ({ p
   await page.locator("ol").getByRole("link", { name: "שיעור ראשון" }).click();
   await expect(page.locator("iframe")).toHaveCount(0);
   expect(decodeURIComponent(page.url())).toContain("שיעור-ראשון");
+  await expect.poll(async () => page.evaluate(() => {
+    const header = document.querySelector("header");
+    const title = document.querySelector("#series-top h1");
+    if (!header || !title) return 1;
+    return title.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+  })).toBeGreaterThan(0);
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: "docs/screenshots/lessons-player-desktop.png", fullPage: true });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   expect(overflow).toBe(false);
+
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.screenshot({ path: "docs/screenshots/lessons-player-tablet.png", fullPage: true });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)).toBe(false);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: "docs/screenshots/lessons-player-mobile.png", fullPage: true });

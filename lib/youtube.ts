@@ -13,39 +13,59 @@ const HOSTS = new Set([
 
 export type YoutubeParse = { ok: true; id: string } | { ok: false; message: string };
 
-export function parseYoutubeUrl(raw: string): YoutubeParse {
-  const value = raw.trim();
-  if (!value) return { ok: false, message: "חסר קישור לסרטון." };
-  if (value.length > 500) return { ok: false, message: "הקישור ארוך מדי." };
-  if (/[\s<>"'`]/.test(value) || value.includes("\\")) {
-    return { ok: false, message: "הקישור אינו נתמך." };
-  }
-  let url: URL;
+function decodePart(value: string) {
   try {
-    url = new URL(value);
+    return decodeURIComponent(value);
   } catch {
-    return { ok: false, message: "הקישור אינו כתובת תקינה." };
+    return "";
   }
-  if (url.protocol !== "https:" && url.protocol !== "http:") {
-    return { ok: false, message: "מותרים רק קישורי http או https." };
-  }
-  if (url.username || url.password) return { ok: false, message: "הקישור אינו נתמך." };
-  const host = url.hostname.toLowerCase().replace(/\.$/, "");
-  if (!HOSTS.has(host)) return { ok: false, message: "ניתן להוסיף רק קישורי YouTube." };
+}
 
-  let id = "";
-  if (host === "youtu.be" || host === "www.youtu.be") {
-    id = decodeURIComponent(url.pathname.split("/").filter(Boolean)[0] ?? "");
-  } else {
-    const parts = url.pathname.split("/").filter(Boolean).map((part) => decodeURIComponent(part));
-    const head = parts[0] ?? "";
-    if (head === "watch") id = url.searchParams.get("v") ?? "";
-    else if (head === "embed" || head === "shorts" || head === "live" || head === "v") id = parts[1] ?? "";
-    else id = url.searchParams.get("v") ?? "";
+export function parseYoutubeUrl(raw: string): YoutubeParse {
+  try {
+    let value = raw.trim().replace(/[),.;]+$/g, "");
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'")) ||
+      (value.startsWith("<") && value.endsWith(">"))
+    ) {
+      value = value.slice(1, -1).trim();
+    }
+    if (!value) return { ok: false, message: "חסר קישור לסרטון." };
+    if (value.length > 500) return { ok: false, message: "הקישור ארוך מדי." };
+    if (/[\s<>"'`\\]/.test(value)) return { ok: false, message: "הקישור אינו נתמך." };
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(value)) {
+      if (/^((www|m|music)\.)?(youtube\.com|youtube-nocookie\.com|youtu\.be)\//i.test(value)) value = `https://${value}`;
+    }
+    let url: URL;
+    try {
+      url = new URL(value);
+    } catch {
+      return { ok: false, message: "הקישור אינו כתובת תקינה." };
+    }
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      return { ok: false, message: "מותרים רק קישורי http או https." };
+    }
+    if (url.username || url.password) return { ok: false, message: "הקישור אינו נתמך." };
+    const host = url.hostname.toLowerCase().replace(/\.$/, "");
+    if (!HOSTS.has(host)) return { ok: false, message: "ניתן להוסיף רק קישורי YouTube." };
+
+    let id = "";
+    if (host === "youtu.be" || host === "www.youtu.be") {
+      id = decodePart(url.pathname.split("/").filter(Boolean)[0] ?? "");
+    } else {
+      const parts = url.pathname.split("/").filter(Boolean).map((part) => decodePart(part));
+      const head = parts[0] ?? "";
+      if (head === "watch") id = url.searchParams.get("v") ?? "";
+      else if (head === "embed" || head === "shorts" || head === "live" || head === "v") id = parts[1] ?? "";
+      else id = url.searchParams.get("v") ?? "";
+    }
+    id = id.trim();
+    if (!VIDEO_ID.test(id)) return { ok: false, message: "לא ניתן לזהות סרטון YouTube בקישור הזה." };
+    return { ok: true, id };
+  } catch {
+    return { ok: false, message: "הקישור אינו תקין." };
   }
-  id = id.trim();
-  if (!VIDEO_ID.test(id)) return { ok: false, message: "לא ניתן לזהות סרטון YouTube בקישור הזה." };
-  return { ok: true, id };
 }
 
 export function isYoutubeId(value: string) {
@@ -60,6 +80,11 @@ export function youtubeEmbedUrl(id: string) {
 export function youtubeWatchUrl(id: string) {
   if (!VIDEO_ID.test(id)) return null;
   return `https://www.youtube.com/watch?v=${id}`;
+}
+
+export function youtubeThumbnailUrl(id: string) {
+  if (!VIDEO_ID.test(id)) return "";
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 }
 
 export function duplicateIds(ids: string[]) {

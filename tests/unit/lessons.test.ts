@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseDuration } from "@/lib/format";
 import { isLessonPublic, publicLessonCount } from "@/lib/lesson-rules";
-import { duplicateIds, parseYoutubeUrl, youtubeEmbedUrl, youtubeWatchUrl } from "@/lib/youtube";
+import { duplicateIds, parseYoutubeUrl, youtubeEmbedUrl, youtubeThumbnailUrl, youtubeWatchUrl } from "@/lib/youtube";
 
 describe("youtube urls", () => {
   const id = "abcdefghijk";
@@ -17,6 +17,9 @@ describe("youtube urls", () => {
       `https://www.youtube.com/shorts/${id}`,
       `https://www.youtube.com/embed/${id}`,
       `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
+      `www.youtube.com/watch?v=${id}`,
+      `youtu.be/${id}`,
+      `https://youtu.be/${id}).`,
     ];
     for (const url of urls) {
       expect(parseYoutubeUrl(url)).toEqual({ ok: true, id });
@@ -36,6 +39,19 @@ describe("youtube urls", () => {
       "",
     ];
     for (const url of rejected) expect(parseYoutubeUrl(url).ok).toBe(false);
+  });
+
+  it("returns a Hebrew error for malformed urls instead of throwing", () => {
+    const malformed = ["https://youtu.be/%", "https://youtu.be/%E0%A4%A", "https://www.youtube.com/watch?v=%", "not a url", "https://youtu.be/"];
+    for (const url of malformed) {
+      expect(() => parseYoutubeUrl(url)).not.toThrow();
+      const parsed = parseYoutubeUrl(url);
+      expect(parsed.ok).toBe(false);
+      if (!parsed.ok) expect(parsed.message.length).toBeGreaterThan(0);
+    }
+    expect(youtubeThumbnailUrl(id)).toBe("https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg");
+    expect(youtubeThumbnailUrl("bad")).toBe("");
+    expect(youtubeThumbnailUrl(`${id}<script>`)).toBe("");
   });
 
   it("builds embeds only from a validated id", () => {

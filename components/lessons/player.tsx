@@ -1,10 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { youtubeEmbedUrl, youtubeWatchUrl } from "@/lib/youtube";
 
 export function LessonPlayer({ videoId, title }: { videoId: string; title: string }) {
   const [active, setActive] = useState(false);
+  useEffect(() => {
+    const top = document.getElementById("series-top");
+    const header = document.querySelector("header");
+    if (!top || !header) return;
+    const overlap = header.getBoundingClientRect().bottom - top.getBoundingClientRect().top;
+    if (overlap > 0) window.scrollBy(0, -overlap - 12);
+  }, [videoId]);
   const embed = youtubeEmbedUrl(videoId);
   const watch = youtubeWatchUrl(videoId);
   if (!embed || !watch) {

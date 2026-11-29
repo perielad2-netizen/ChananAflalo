@@ -35,6 +35,12 @@ export async function getSeriesForEdit(id: string) {
   });
 }
 
+const publishedLessons = {
+  where: { status: "PUBLISHED" as const },
+  select: { id: true, durationSeconds: true, youtubeId: true },
+  orderBy: { sortOrder: "asc" as const },
+};
+
 const publicSeriesWhere = (filters: { q?: string; categorySlug?: string }): Prisma.LessonSeriesWhereInput => {
   const q = filters.q?.trim() ?? "";
   return {
@@ -62,7 +68,7 @@ export async function listPublicSeries(filters: { q?: string; categorySlug?: str
       where,
       include: {
         category: true,
-        lessons: { where: { status: "PUBLISHED" }, select: { id: true, durationSeconds: true } },
+        lessons: publishedLessons,
       },
       orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { publishedAt: "desc" }],
       skip: (page - 1) * pageSize,
@@ -77,7 +83,7 @@ export async function listFeaturedSeries(limit = 3) {
     where: { status: "PUBLISHED", featured: true },
     include: {
       category: true,
-      lessons: { where: { status: "PUBLISHED" }, select: { id: true, durationSeconds: true } },
+      lessons: publishedLessons,
     },
     orderBy: [{ sortOrder: "asc" }, { publishedAt: "desc" }],
     take: limit,
@@ -110,7 +116,7 @@ export async function listRelatedSeries(seriesId: string, categoryId: string | n
       status: "PUBLISHED",
       ...(categoryId ? { categoryId } : {}),
     },
-    include: { category: true, lessons: { where: { status: "PUBLISHED" }, select: { id: true, durationSeconds: true } } },
+    include: { category: true, lessons: publishedLessons },
     orderBy: [{ sortOrder: "asc" }, { publishedAt: "desc" }],
     take: 3,
   });
