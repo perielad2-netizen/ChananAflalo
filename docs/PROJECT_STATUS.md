@@ -1,6 +1,6 @@
 # מצב הפרויקט
 
-עודכן: 29 בנובמבר 2026, 22:12 (Asia/Jerusalem)
+עודכן: 29 בנובמבר 2026, 23:21 (Asia/Jerusalem)
 
 ## שלב
 
@@ -68,9 +68,11 @@
 
 ## פריסה
 
-קומיט שנבנה והופעל: `109f195ba64cf86a229c476ed7d112dc66ba2ef0`
+קומיט שנבנה והופעל: `a94ed9d8eeb85c8683b777ecf78508e4bfc77146`
 
-גיבוי לפני העדכון: `db-20261129T164909Z.dump` ו־`media-20261129T164909Z.tar.gz` ב־`/opt/chanan-aflalo/backups`. זה 18:49 (Asia/Jerusalem). לא הייתה מיגרציה חדשה. הופעל מחדש רק `chanan-aflalo`.
+גיבוי לפני העדכון: `db-20261129T212055Z.dump` ו־`media-20261129T212055Z.tar.gz` ב־`/opt/chanan-aflalo/backups`. זה 23:20 (Asia/Jerusalem). לא הייתה מיגרציה חדשה. הופעל מחדש רק `chanan-aflalo`.
+
+כשאין תצלום של הרב, מוצג רק סמל המותג. הטקסט «מקום שמור לתצלום» הוסר.
 
 האתר הציבורי הוא `https://harav-chanan.org`. `www` מופנה אל הדומיין הראשי. Nginx מעביר אל `127.0.0.1:28471`. תעודת Let’s Encrypt הונפקה ב־Certbot ותקפה עד 27 בפברואר 2027. `SITE_URL=https://harav-chanan.org` ו־`COOKIE_SECURE=true`. הופעל מחדש רק `chanan-aflalo`. שאר האתרים על השרת נשארו במקומם.
 
