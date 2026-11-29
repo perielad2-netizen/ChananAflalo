@@ -61,6 +61,7 @@ model SiteSettings {
   phone           String   @default("")
   email           String   @default("")
   whatsapp        String   @default("")
+  whatsappMessage String   @default("שלום הרב חנן אפללו, הגעתי דרך האתר ואשמח לקבל מידע נוסף. תודה רבה.")
   address         String   @default("")
   showPhone       Boolean  @default(false)
   showEmail       Boolean  @default(false)

@@ -6,6 +6,7 @@ export const settingsSeed = {
   subtitle: "בית הוראה ובית דין",
   phone: "053-4259491",
   email: "chanan.aflalo@gmail.com",
+  whatsappMessage: "שלום הרב חנן אפללו, הגעתי דרך האתר ואשמח לקבל מידע נוסף. תודה רבה.",
   showPhone: true,
   showEmail: true,
   tagline: "הלכה, רפואה ומשפט – מתוך אחריות, רגישות ומסורת",

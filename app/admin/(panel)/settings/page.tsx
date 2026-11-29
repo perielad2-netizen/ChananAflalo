@@ -19,6 +19,7 @@ export default async function SettingsPage() {
             <CheckField label="הצגת הדוא״ל באתר" name="showEmail" defaultChecked={settings.showEmail} />
             <TextField label="וואטסאפ" name="whatsapp" defaultValue={settings.whatsapp} />
             <CheckField label="הצגת כפתור וואטסאפ" name="showWhatsapp" defaultChecked={settings.showWhatsapp} />
+            <AreaField label="הודעת פתיחה בוואטסאפ" name="whatsappMessage" defaultValue={settings.whatsappMessage} rows={3} />
             <TextField label="כתובת" name="address" defaultValue={settings.address} />
             <AreaField label="תחומי פנייה, שורה לכל תחום" name="inquiryTopics" defaultValue={settings.inquiryTopics.join("\n")} rows={6} />
             <fieldset className="space-y-1">

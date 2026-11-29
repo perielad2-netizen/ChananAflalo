@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/site/inquiry-form";
+import { WhatsAppButton } from "@/components/site/whatsapp";
 import { getSettings, visibleChannels, whatsappHref } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +15,7 @@ export default async function ContactPage() {
   const settings = await getSettings();
   if (!settings.nav.contact) notFound();
   const channels = visibleChannels(settings);
-  const whatsapp = channels.whatsapp ? whatsappHref(channels.whatsapp) : "";
+  const whatsapp = channels.whatsapp ? whatsappHref(channels.whatsapp, settings.whatsappMessage) : "";
 
   return (
     <main className="mx-auto grid max-w-6xl gap-12 px-5 py-14 lg:grid-cols-[0.9fr_1.1fr]">
@@ -27,10 +28,10 @@ export default async function ContactPage() {
         <ul className="mt-8 space-y-3 text-sm leading-7">
           {channels.phone ? <li>טלפון: <a href={`tel:${channels.phone}`}>{channels.phone}</a></li> : null}
           {channels.email ? <li>דוא״ל: <a href={`mailto:${channels.email}`}>{channels.email}</a></li> : null}
-          {whatsapp ? <li><a href={whatsapp}>וואטסאפ</a></li> : null}
           {channels.address ? <li>{channels.address}</li> : null}
           {!channels.phone && !channels.email && !whatsapp ? <li>ערוצי הטלפון, הדוא״ל והוואטסאפ יופעלו רק לאחר שיוזנו פרטים מאושרים.</li> : null}
         </ul>
+        {whatsapp ? <div className="mt-6"><WhatsAppButton href={whatsapp} /></div> : null}
       </div>
       <div className="border border-line bg-paper p-6 sm:p-8">
         <InquiryForm topics={settings.inquiryTopics} />

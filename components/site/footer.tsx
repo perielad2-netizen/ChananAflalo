@@ -5,7 +5,7 @@ import { whatsappHref, type Settings } from "@/lib/settings";
 type Item = { href: string; label: string };
 
 export function Footer({ settings, items, channels }: { settings: Settings; items: Item[]; channels: { phone: string; email: string; whatsapp: string; address: string } }) {
-  const whatsapp = channels.whatsapp ? whatsappHref(channels.whatsapp) : "";
+  const whatsapp = channels.whatsapp ? whatsappHref(channels.whatsapp, settings.whatsappMessage) : "";
   const areas = [
     ["/בית-ההוראה", "בית ההוראה"],
     ["/הלכה-ורפואה", "הלכה ורפואה"],

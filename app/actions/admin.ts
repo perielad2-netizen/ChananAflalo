@@ -57,6 +57,7 @@ export async function saveSettings(_previous: FormState, formData: FormData): Pr
       phone: readText(formData, "phone", 40),
       email: readText(formData, "email", 120),
       whatsapp: readText(formData, "whatsapp", 40),
+      whatsappMessage: readText(formData, "whatsappMessage", 400),
       address: readText(formData, "address", 200),
       showPhone: formData.get("showPhone") === "on",
       showEmail: formData.get("showEmail") === "on",

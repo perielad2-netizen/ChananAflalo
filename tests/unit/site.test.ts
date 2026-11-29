@@ -3,6 +3,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import { readNav, sectionKeyForPath, visibleNav } from "@/lib/nav";
 import { contrastRatio, embedSrc, isRateLimited, isSafeSlug, passwordIssues, robotsFor, safeAdminPath, sameOrigin, slugify } from "@/lib/security";
 import { inquiryNotice, readSmtpConfig } from "@/lib/mail";
+import { DEFAULT_WHATSAPP_MESSAGE, whatsappHref, whatsappNumber } from "@/lib/settings";
 import { isContact, parseInquiry } from "@/lib/validation";
 
 describe("inquiry validation", () => {
@@ -67,6 +68,18 @@ describe("inquiry validation", () => {
       SMTP_FROM: "chanan.aflalo@gmail.com",
     })?.port).toBe(587);
     expect(readSmtpConfig({ SMTP_HOST: "smtp.gmail.com", SMTP_USER: "not-an-email", SMTP_PASSWORD: "app-password" })).toBeNull();
+  });
+
+  it("builds a wa.me link and hides an empty number", () => {
+    expect(whatsappNumber("053-4259491")).toBe("972534259491");
+    expect(whatsappNumber("+972 53 425 9491")).toBe("972534259491");
+    expect(whatsappNumber("00972534259491")).toBe("972534259491");
+    const href = whatsappHref("053-4259491");
+    expect(href.startsWith("https://wa.me/972534259491?text=")).toBe(true);
+    expect(decodeURIComponent(href.split("text=")[1] ?? "")).toBe(DEFAULT_WHATSAPP_MESSAGE);
+    expect(whatsappHref("053-4259491", "שלום")).toContain(encodeURIComponent("שלום"));
+    expect(whatsappHref("")).toBe("");
+    expect(whatsappHref("123")).toBe("");
   });
 
   it("recognizes email and phone", () => {

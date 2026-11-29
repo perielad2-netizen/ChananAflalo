@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { BookBanner } from "@/components/site/book-banner";
 import { InquiryForm } from "@/components/site/inquiry-form";
+import { WhatsAppButton } from "@/components/site/whatsapp";
 import { Portrait } from "@/components/site/portrait";
 import { SeriesCard, seriesCover, seriesDuration } from "@/components/site/series-card";
 import { getHubPages, listChildPages, listPublishedArticles, listPublishedQuestions } from "@/lib/content";
 import { listFeaturedSeries, listRecentPublicLessons, mediaByIds } from "@/lib/lessons";
 import { formatDate } from "@/lib/format";
-import { getSettings, visibleChannels } from "@/lib/settings";
+import { getSettings, visibleChannels, whatsappHref } from "@/lib/settings";
 import { siteUrl } from "@/lib/env";
 import { db } from "@/lib/db";
 
@@ -195,6 +196,7 @@ export default async function HomePage() {
             ) : (
               <p className="mt-6 text-sm text-muted">מספר הטלפון וכתובת הדוא״ל יוצגו כאן לאחר שיוזנו ויופעלו בהגדרות.</p>
             )}
+            {channels.whatsapp ? <div className="mt-6"><WhatsAppButton href={whatsappHref(channels.whatsapp, settings.whatsappMessage)} /></div> : null}
           </div>
           <div className="bg-ivory p-6 sm:p-8">
             <InquiryForm topics={settings.inquiryTopics} />

@@ -1,8 +1,9 @@
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
+import { WhatsAppFloat } from "@/components/site/whatsapp";
 import { logEvent } from "@/lib/env";
 import { visibleNav } from "@/lib/nav";
-import { getSettings, visibleChannels } from "@/lib/settings";
+import { getSettings, visibleChannels, whatsappHref } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -26,12 +27,15 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     );
   }
   const items = visibleNav(settings.nav).filter((item) => (item.key !== "lessons" || settings.lessonsVisible) && (item.key !== "books" || settings.booksVisible));
+  const channels = visibleChannels(settings);
+  const whatsapp = channels.whatsapp ? whatsappHref(channels.whatsapp, settings.whatsappMessage) : "";
   return (
     <>
       <a className="skip-link" href="#content">דילוג לתוכן</a>
       <Header items={items} siteName={settings.siteName} subtitle={settings.subtitle} showInquiry={settings.nav.contact} />
       <div id="content">{children}</div>
-      <Footer settings={settings} items={items} channels={visibleChannels(settings)} />
+      <Footer settings={settings} items={items} channels={channels} />
+      <WhatsAppFloat href={whatsapp} />
     </>
   );
 }

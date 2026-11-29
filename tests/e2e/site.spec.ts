@@ -75,6 +75,51 @@ test("contact form validates and stores a minimal callback", async ({ page }) =>
   await expect(page.getByText("0501234567")).toBeVisible();
 });
 
+test("WhatsApp uses the saved number and opening message, and hides when turned off", async ({ page }) => {
+  const { email, password } = credentials();
+  await page.goto("/admin/login");
+  await page.getByLabel("דוא״ל").fill(email);
+  await page.getByLabel("סיסמה").fill(password);
+  await page.getByRole("button", { name: "כניסה" }).click();
+  await expect(page.getByRole("heading", { name: "לוח בקרה" })).toBeVisible();
+  await page.goto("/admin/settings");
+  await page.getByLabel("וואטסאפ", { exact: true }).fill("053-4259491");
+  await page.getByLabel("הצגת כפתור וואטסאפ").check();
+  await page.getByLabel("הודעת פתיחה בוואטסאפ").fill("שלום הרב חנן אפללו, הגעתי דרך האתר ואשמח לקבל מידע נוסף. תודה רבה.");
+  await page.getByRole("button", { name: "שמירה" }).click();
+  await expect(page.getByRole("status")).toHaveText("ההגדרות נשמרו.");
+
+  for (const viewport of [
+    { width: 390, height: 844, name: "phone" },
+    { width: 768, height: 1024, name: "tablet" },
+    { width: 1440, height: 900, name: "desktop" },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    const homeLinks = page.getByRole("link", { name: "צור קשר בווטסאפ" });
+    await expect(homeLinks).toHaveCount(2);
+    await expect(homeLinks.first()).toHaveAttribute("href", /wa\.me\/972534259491\?text=/);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+    expect(overflow, viewport.name).toBe(false);
+    await page.screenshot({ path: `docs/screenshots/whatsapp-home-${viewport.name}.png`, fullPage: false });
+  }
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/צור-קשר");
+  await expect(page.getByRole("link", { name: "צור קשר בווטסאפ" })).toHaveCount(2);
+  await page.screenshot({ path: "docs/screenshots/whatsapp-contact.png", fullPage: false });
+  await page.goto("/בית-ההוראה");
+  await expect(page.getByRole("link", { name: "צור קשר בווטסאפ" })).toHaveCount(1);
+
+  await page.goto("/admin/settings");
+  await page.getByLabel("הצגת כפתור וואטסאפ").uncheck();
+  await page.getByLabel("וואטסאפ", { exact: true }).fill("");
+  await page.getByRole("button", { name: "שמירה" }).click();
+  await expect(page.getByRole("status")).toHaveText("ההגדרות נשמרו.");
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "צור קשר בווטסאפ" })).toHaveCount(0);
+});
+
 test("draft articles and the admin area stay private", async ({ page }) => {
   const response = await page.goto("/מאמרים/refuah-vehalacha");
   expect(response?.status()).toBe(404);

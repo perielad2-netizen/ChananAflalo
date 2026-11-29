@@ -2,6 +2,9 @@ import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { defaultNav, readNav, readTopics, type NavFlags } from "@/lib/nav";
 
+export const DEFAULT_WHATSAPP_MESSAGE =
+  "שלום הרב חנן אפללו, הגעתי דרך האתר ואשמח לקבל מידע נוסף. תודה רבה.";
+
 export type Settings = {
   siteName: string;
   subtitle: string;
@@ -9,6 +12,7 @@ export type Settings = {
   phone: string;
   email: string;
   whatsapp: string;
+  whatsappMessage: string;
   address: string;
   showPhone: boolean;
   showEmail: boolean;
@@ -58,6 +62,7 @@ export function defaultSettings(): Settings {
     phone: "053-4259491",
     email: "chanan.aflalo@gmail.com",
     whatsapp: "",
+    whatsappMessage: DEFAULT_WHATSAPP_MESSAGE,
     address: "",
     showPhone: true,
     showEmail: true,
@@ -112,6 +117,7 @@ type SettingsRow = {
   phone: string;
   email: string;
   whatsapp: string;
+  whatsappMessage: string;
   address: string;
   showPhone: boolean;
   showEmail: boolean;
@@ -175,9 +181,18 @@ export function visibleChannels(settings: Settings) {
   };
 }
 
-export function whatsappHref(value: string) {
-  const digits = value.replace(/\D/g, "");
-  if (digits.length < 9) return "";
-  const international = digits.startsWith("0") ? `972${digits.slice(1)}` : digits;
-  return `https://wa.me/${international}`;
+export function whatsappNumber(value: string) {
+  let digits = value.replace(/\D/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  if (digits.startsWith("0")) digits = `972${digits.slice(1)}`;
+  else if (!digits.startsWith("972") && digits.length === 9) digits = `972${digits}`;
+  if (digits.length < 11 || digits.length > 15) return "";
+  return digits;
+}
+
+export function whatsappHref(value: string, message = DEFAULT_WHATSAPP_MESSAGE) {
+  const number = whatsappNumber(value);
+  if (!number) return "";
+  const text = message.trim() || DEFAULT_WHATSAPP_MESSAGE;
+  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
