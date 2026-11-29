@@ -2,15 +2,19 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 
 export default async function DashboardPage() {
-  const [newInquiries, draftArticles, publishedArticles, draftQuestions, publishedQuestions] = await Promise.all([
+  const [newInquiries, draftArticles, publishedArticles, draftQuestions, publishedQuestions, draftSeries, publishedSeries] = await Promise.all([
     db.inquiry.count({ where: { status: "NEW" } }),
     db.article.count({ where: { status: "DRAFT" } }),
     db.article.count({ where: { status: "PUBLISHED" } }),
     db.question.count({ where: { status: "DRAFT" } }),
     db.question.count({ where: { status: "PUBLISHED" } }),
+    db.lessonSeries.count({ where: { status: "DRAFT" } }),
+    db.lessonSeries.count({ where: { status: "PUBLISHED" } }),
   ]);
   const cards = [
     ["פניות חדשות", newInquiries, "/admin/inquiries"],
+    ["סדרות שיעורים בטיוטה", draftSeries, "/admin/lessons"],
+    ["סדרות שיעורים שפורסמו", publishedSeries, "/admin/lessons"],
     ["מאמרים בטיוטה", draftArticles, "/admin/articles"],
     ["מאמרים שפורסמו", publishedArticles, "/admin/articles"],
     ["שאלות בטיוטה", draftQuestions, "/admin/questions"],

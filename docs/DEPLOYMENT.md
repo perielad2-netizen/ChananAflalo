@@ -52,3 +52,35 @@ set -a && . ./.env && set +a
 ```
 
 שחזור מסד נעשה עם `pg_restore` אל מסד `chanan_aflalo` בלבד.
+
+## שלב 2 — לא לפרוס לפני אישור
+
+מיגרציה `20261129183000_lesson_series` מוסיפה את `LessonSeries`, את `Lesson` ועמודות הגדרה לעמוד השיעורים. היא לא הוחלה על `chanan_aflalo`. האימות רץ על מסד זמני `chanan_aflalo_test`, והמסד הזה הוסר בסוף האימות.
+
+לפני הפעלה בייצור:
+
+1. לגבות עם `./deploy/backup.sh`.
+2. להחיל רק את `npx prisma migrate deploy` על `chanan_aflalo`.
+3. לבנות מחדש ולהפעיל רק את `chanan-aflalo`.
+4. לבדוק את `GET /api/health` ואת `/admin/lessons` דרך המנהרה.
+
+נסיגה של המיגרציה, כל עוד לא נשמרו שיעורים שצריך לשמור:
+
+```sql
+DROP TABLE "Lesson";
+DROP TABLE "LessonSeries";
+ALTER TABLE "SiteSettings"
+  DROP COLUMN "homeLessonsIntro",
+  DROP COLUMN "homeLessonsTitle",
+  DROP COLUMN "lessonsFeaturedTitle",
+  DROP COLUMN "lessonsIntro",
+  DROP COLUMN "lessonsRecentTitle",
+  DROP COLUMN "lessonsSeoDescription",
+  DROP COLUMN "lessonsSeoTitle",
+  DROP COLUMN "lessonsSubtitle",
+  DROP COLUMN "lessonsTitle",
+  DROP COLUMN "lessonsVisible",
+  DROP COLUMN "showLessonsHome";
+```
+
+אחר כך מוחקים את שורת המיגרציה מ־`_prisma_migrations` רק אם חוזרים לקוד בלי המודלים. אין לאפס את המסד ואין למחוק מאמרים או פניות.

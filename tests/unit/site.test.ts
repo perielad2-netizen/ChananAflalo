@@ -58,8 +58,11 @@ describe("content safety", () => {
 
   it("allows only approved video hosts", () => {
     expect(embedSrc("https://www.youtube.com/watch?v=abcdefghijk")).toBe("https://www.youtube-nocookie.com/embed/abcdefghijk");
+    expect(embedSrc("https://youtu.be/abcdefghijk?t=12")).toBe("https://www.youtube-nocookie.com/embed/abcdefghijk");
+    expect(embedSrc("https://www.youtube.com/shorts/abcdefghijk")).toBe("https://www.youtube-nocookie.com/embed/abcdefghijk");
     expect(embedSrc("https://vimeo.com/123456789")).toBe("https://player.vimeo.com/video/123456789");
     expect(embedSrc("https://evil.example/watch?v=abcdefghijk")).toBeNull();
+    expect(embedSrc("javascript:alert(1)")).toBeNull();
   });
 
   it("keeps slugs and admin redirects inside the site", () => {
@@ -79,8 +82,10 @@ describe("navigation and indexing", () => {
     const flags = readNav({ contact: false, articles: false });
     const labels = visibleNav(flags).map((item) => item.label);
     expect(labels).not.toContain("צור קשר");
-    expect(labels).not.toContain("מאמרים ושיעורים");
+    expect(labels).not.toContain("מאמרים");
+    expect(labels).toContain("שיעורי תורה");
     expect(sectionKeyForPath("הלכה-ורפואה/טהרת-המשפחה")).toBe("refuah");
+    expect(sectionKeyForPath("שיעורי-תורה/סדרה")).toBe("lessons");
   });
 
   it("keeps staging out of search engines by default", () => {

@@ -27,6 +27,17 @@ export type Settings = {
   inquiryTopics: string[];
   retentionDays: number;
   portraitMediaId: string | null;
+  lessonsTitle: string;
+  lessonsSubtitle: string;
+  lessonsIntro: string;
+  lessonsFeaturedTitle: string;
+  lessonsRecentTitle: string;
+  lessonsSeoTitle: string;
+  lessonsSeoDescription: string;
+  lessonsVisible: boolean;
+  showLessonsHome: boolean;
+  homeLessonsTitle: string;
+  homeLessonsIntro: string;
 };
 
 export function defaultSettings(): Settings {
@@ -59,6 +70,18 @@ export function defaultSettings(): Settings {
     inquiryTopics: readTopics(undefined),
     retentionDays: 365,
     portraitMediaId: null,
+    lessonsTitle: "שיעורי תורה והלכה",
+    lessonsSubtitle: "",
+    lessonsIntro:
+      "מגוון שיעורים בנושאי הלכה, רפואה, טהרת המשפחה ודיני ממונות, לעיון וללימוד בזמן המתאים לכם.\n\nבחרו בנושא המעניין אתכם וצפו בשיעורים מתוך סדרות הלימוד של הרב חנן אפללו.",
+    lessonsFeaturedTitle: "סדרות נבחרות",
+    lessonsRecentTitle: "שיעורים שפורסמו לאחרונה",
+    lessonsSeoTitle: "",
+    lessonsSeoDescription: "",
+    lessonsVisible: true,
+    showLessonsHome: true,
+    homeLessonsTitle: "שיעורים נבחרים",
+    homeLessonsIntro: "",
   };
 }
 
@@ -87,6 +110,17 @@ type SettingsRow = {
   inquiryTopics: Prisma.JsonValue;
   retentionDays: number;
   portraitMediaId: string | null;
+  lessonsTitle: string;
+  lessonsSubtitle: string;
+  lessonsIntro: string;
+  lessonsFeaturedTitle: string;
+  lessonsRecentTitle: string;
+  lessonsSeoTitle: string;
+  lessonsSeoDescription: string;
+  lessonsVisible: boolean;
+  showLessonsHome: boolean;
+  homeLessonsTitle: string;
+  homeLessonsIntro: string;
 };
 
 export function mapSettings(row: SettingsRow): Settings {

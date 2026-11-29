@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
 import { passwordIssues } from "../lib/security";
-import { articleCategories, draftArticles, pages, profileSeed, questionCategories, settingsSeed } from "./content";
+import { articleCategories, draftArticles, lessonCategories, pages, profileSeed, questionCategories, settingsSeed } from "./content";
 
 const prisma = new PrismaClient();
 
@@ -43,7 +43,7 @@ async function main() {
     });
   }
 
-  for (const category of [...articleCategories, ...questionCategories]) {
+  for (const category of [...articleCategories, ...questionCategories, ...lessonCategories]) {
     await prisma.category.upsert({
       where: { slug: `${category.kind}-${category.slug}` },
       update: {},

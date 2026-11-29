@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { InquiryForm } from "@/components/site/inquiry-form";
 import { Portrait } from "@/components/site/portrait";
+import { SeriesCard, seriesDuration } from "@/components/site/series-card";
 import { getHubPages, listChildPages, listPublishedArticles, listPublishedQuestions } from "@/lib/content";
+import { listFeaturedSeries, listRecentPublicLessons, mediaByIds } from "@/lib/lessons";
 import { formatDate } from "@/lib/format";
 import { getSettings, visibleChannels } from "@/lib/settings";
 import { siteUrl } from "@/lib/env";
@@ -13,13 +15,17 @@ const letters = ["א׳", "ב׳", "ג׳"];
 
 export default async function HomePage() {
   const settings = await getSettings();
-  const [areas, expertise, articles, questions, portrait] = await Promise.all([
+  const showLessons = settings.showLessonsHome && settings.nav.lessons && settings.lessonsVisible;
+  const [areas, expertise, articles, questions, portrait, featuredSeries, recentLessons] = await Promise.all([
     getHubPages(),
     listChildPages("בית-ההוראה"),
     listPublishedArticles({}),
     listPublishedQuestions({}),
     settings.portraitMediaId ? db.media.findUnique({ where: { id: settings.portraitMediaId } }) : Promise.resolve(null),
+    showLessons ? listFeaturedSeries(3) : Promise.resolve([]),
+    showLessons ? listRecentPublicLessons(3) : Promise.resolve([]),
   ]);
+  const lessonCovers = await mediaByIds(featuredSeries.map((item) => item.coverMediaId));
   const channels = visibleChannels(settings);
   const paragraphs = settings.heroBody.split(/\n\n+/).filter(Boolean);
   const jsonLd = {
@@ -114,6 +120,35 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
+        </section>
+      ) : null}
+
+      {showLessons && (featuredSeries.length > 0 || recentLessons.length > 0) ? (
+        <section className="border-t border-line">
+          <div className="mx-auto max-w-6xl px-5 py-16">
+            <div className="flex items-end justify-between gap-4">
+              <h2 className="font-serif text-3xl text-navy">{settings.homeLessonsTitle}</h2>
+              <Link href="/שיעורי-תורה" className="text-sm text-navy underline decoration-gold underline-offset-4">לכל שיעורי התורה</Link>
+            </div>
+            {settings.homeLessonsIntro ? <p className="mt-4 max-w-2xl leading-8 text-muted">{settings.homeLessonsIntro}</p> : null}
+            {featuredSeries.length > 0 ? (
+              <ul className="mt-8 grid gap-5 md:grid-cols-3">
+                {featuredSeries.map((item) => (
+                  <li key={item.id}>
+                    <SeriesCard href={`/שיעורי-תורה/${item.slug}`} title={item.title} summary={item.summary} category={item.category?.name ?? ""} count={item.lessons.length} duration={seriesDuration(item.lessons)} image={item.coverMediaId && lessonCovers.get(item.coverMediaId) ? `/media/${item.coverMediaId}` : ""} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul className="mt-6 divide-y divide-line border-y border-line">
+                {recentLessons.map((lesson) => (
+                  <li key={lesson.id}>
+                    <Link href={`/שיעורי-תורה/${lesson.series.slug}/${lesson.slug}`} className="block py-4 font-serif text-xl text-navy">{lesson.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </section>
       ) : null}
 

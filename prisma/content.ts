@@ -356,6 +356,19 @@ export const articleCategories = [
   { slug: "klali", name: "כללי", kind: "article", sortOrder: 4 },
 ];
 
+export const lessonCategories = [
+  { slug: "halacha-refuah", name: "הלכה ורפואה", kind: "lesson", sortOrder: 1 },
+  { slug: "tahara", name: "טהרת המשפחה", kind: "lesson", sortOrder: 2 },
+  { slug: "niddah", name: "הלכות נידה", kind: "lesson", sortOrder: 3 },
+  { slug: "ishut", name: "חיי אישות", kind: "lesson", sortOrder: 4 },
+  { slug: "poriyut", name: "היריון ופוריות", kind: "lesson", sortOrder: 5 },
+  { slug: "mamon", name: "דיני ממונות", kind: "lesson", sortOrder: 6 },
+  { slug: "even-haezer", name: "אבן העזר", kind: "lesson", sortOrder: 7 },
+  { slug: "shabbat", name: "הלכות שבת", kind: "lesson", sortOrder: 8 },
+  { slug: "yomit", name: "הלכה יומית", kind: "lesson", sortOrder: 9 },
+  { slug: "klali", name: "שיעורים כלליים", kind: "lesson", sortOrder: 10 },
+];
+
 export const questionCategories = [
   { slug: "tahara", name: "טהרת המשפחה", kind: "question", sortOrder: 1 },
   { slug: "ishut", name: "חיי אישות", kind: "question", sortOrder: 2 },

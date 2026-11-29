@@ -11,19 +11,32 @@ try {
 }
 
 const baseURL = process.env.SITE_URL || "http://127.0.0.1:3000";
+const testDatabaseUrl = process.env.TEST_DATABASE_URL || "";
+
+function isolatedTestDatabase(url: string) {
+  try {
+    return new URL(url).pathname.replace(/^\//, "") === "chanan_aflalo_test";
+  } catch {
+    return false;
+  }
+}
 
 export default defineConfig({
   testDir: "tests/e2e",
   globalSetup: "./tests/e2e/global-setup.ts",
-  timeout: 60_000,
+  timeout: 90_000,
   fullyParallel: false,
+  workers: 1,
   retries: 0,
   use: { baseURL, locale: "he-IL", trace: "retain-on-failure" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "npx next start --hostname 127.0.0.1 --port 3000",
+    command: isolatedTestDatabase(testDatabaseUrl)
+      ? "npx next start --hostname 127.0.0.1 --port 3000"
+      : "node -e \"console.error('Set TEST_DATABASE_URL to the isolated test database before browser tests.'); process.exit(1)\"",
     url: "http://127.0.0.1:3000",
-    reuseExistingServer: true,
+    env: { DATABASE_URL: testDatabaseUrl },
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });

@@ -7,6 +7,8 @@ import ContactPage, { generateMetadata as contactMetadata } from "@/components/s
 import { ContentView } from "@/components/site/content-view";
 import QuestionPage, { generateMetadata as questionMetadata } from "@/components/site/pages/question";
 import QuestionsPage, { metadata as questionsMetadata } from "@/components/site/pages/questions";
+import LessonsLibraryPage, { lessonsMetadata } from "@/components/site/pages/lessons";
+import LessonSeriesPage, { lessonSeriesMetadata } from "@/components/site/pages/lesson-series";
 import { getCurrentAdmin } from "@/lib/auth";
 import { getPage, listChildPages } from "@/lib/content";
 import { sectionKeyForPath } from "@/lib/nav";
@@ -29,14 +31,27 @@ function one(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
   const path = await resolve(params);
+  const query = await searchParams;
   if (path === "אודות") return aboutMetadata();
   if (path === "צור-קשר") return contactMetadata();
   if (path === "מאמרים") return articlesMetadata;
   const articleSlug = path.startsWith("מאמרים/") ? tail(path, "מאמרים/") : null;
   if (path.startsWith("מאמרים/")) {
     return articleSlug ? articleMetadata({ params: Promise.resolve({ slug: articleSlug }) }) : { title: "מאמר", robots: { index: false, follow: false } };
+  }
+  if (path === "שיעורי-תורה") return lessonsMetadata();
+  if (path.startsWith("שיעורי-תורה/")) {
+    const rest = path.slice("שיעורי-תורה/".length).split("/");
+    if (rest.length > 2 || !rest[0]) return { title: "השיעור אינו זמין", robots: { index: false, follow: false } };
+    return lessonSeriesMetadata(rest[0], rest[1], one(query.preview) === "1");
   }
   if (path === "שאלות-ותשובות") return questionsMetadata;
   const questionSlug = path.startsWith("שאלות-ותשובות/") ? tail(path, "שאלות-ותשובות/") : null;
@@ -71,6 +86,12 @@ export default async function DynamicPage({
     const slug = tail(path, "מאמרים/");
     if (!slug) notFound();
     return <ArticlePage params={Promise.resolve({ slug })} />;
+  }
+  if (path === "שיעורי-תורה") return <LessonsLibraryPage searchParams={Promise.resolve({ q: one(query.q), category: one(query.category), page: one(query.page) })} />;
+  if (path.startsWith("שיעורי-תורה/")) {
+    const rest = path.slice("שיעורי-תורה/".length).split("/");
+    if (rest.length > 2 || !rest[0]) notFound();
+    return <LessonSeriesPage seriesSlug={rest[0]} lessonSlug={rest[1]} previewRequested={one(query.preview) === "1"} />;
   }
   if (path === "שאלות-ותשובות") return <QuestionsPage searchParams={filters} />;
   if (path.startsWith("שאלות-ותשובות/")) {

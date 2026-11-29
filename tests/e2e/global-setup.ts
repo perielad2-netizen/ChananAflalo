@@ -15,13 +15,22 @@ function loadEnv() {
   }
 }
 
+function databaseName(url: string) {
+  return new URL(url).pathname.replace(/^\//, "");
+}
+
 export default async function globalSetup() {
   loadEnv();
   const site = process.env.SITE_URL ?? "";
   if (!site.includes("127.0.0.1") && !site.includes("localhost")) {
     throw new Error("Refusing to create the test administrator outside localhost.");
   }
-  execSync("npx prisma migrate deploy", { stdio: "inherit" });
+  const databaseUrl = process.env.TEST_DATABASE_URL ?? "";
+  if (databaseName(databaseUrl) !== "chanan_aflalo_test") {
+    throw new Error("Refusing to migrate or seed because TEST_DATABASE_URL is not the isolated test database.");
+  }
+  process.env.DATABASE_URL = databaseUrl;
+  execSync("npx prisma migrate deploy", { stdio: "inherit", env: process.env });
   execSync("npx tsx prisma/seed.ts", { stdio: "inherit" });
   const email = "admin@example.com";
   const password = "Test-admin-pass-19";

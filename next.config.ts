@@ -6,6 +6,7 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()" },
   { key: "X-DNS-Prefetch-Control", value: "off" },
+  { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com" },
 ];
 
 const nextConfig: NextConfig = {

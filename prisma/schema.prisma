@@ -79,6 +79,17 @@ model SiteSettings {
   inquiryTopics   Json
   retentionDays   Int      @default(365)
   portraitMediaId String?
+  lessonsTitle            String  @default("שיעורי תורה והלכה")
+  lessonsSubtitle         String  @default("")
+  lessonsIntro            String  @default("מגוון שיעורים בנושאי הלכה, רפואה, טהרת המשפחה ודיני ממונות, לעיון וללימוד בזמן המתאים לכם.\n\nבחרו בנושא המעניין אתכם וצפו בשיעורים מתוך סדרות הלימוד של הרב חנן אפללו.")
+  lessonsFeaturedTitle    String  @default("סדרות נבחרות")
+  lessonsRecentTitle      String  @default("שיעורים שפורסמו לאחרונה")
+  lessonsSeoTitle         String  @default("")
+  lessonsSeoDescription   String  @default("")
+  lessonsVisible          Boolean @default(true)
+  showLessonsHome         Boolean @default(true)
+  homeLessonsTitle        String  @default("שיעורים נבחרים")
+  homeLessonsIntro        String  @default("")
   updatedAt       DateTime @updatedAt
 }
 
@@ -114,6 +125,7 @@ model Category {
   sortOrder   Int        @default(0)
   articles    Article[]
   questions   Question[]
+  series      LessonSeries[]
 }
 
 model Article {
@@ -173,6 +185,55 @@ model Inquiry {
   @@index([status, createdAt])
   @@index([ipHash, createdAt])
   @@index([contactHash, createdAt])
+}
+
+model LessonSeries {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  summary        String        @default("")
+  body           String        @default("")
+  categoryId     String?
+  category       Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  coverMediaId   String?
+  speaker        String        @default("")
+  sortOrder      Int           @default(0)
+  featured       Boolean       @default(false)
+  status         ContentStatus @default(DRAFT)
+  seoTitle       String        @default("")
+  seoDescription String        @default("")
+  publishedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  lessons        Lesson[]
+
+  @@index([status, featured, sortOrder])
+  @@index([categoryId])
+}
+
+model Lesson {
+  id                 String        @id @default(cuid())
+  seriesId           String
+  series             LessonSeries  @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+  slug               String
+  title              String
+  summary            String        @default("")
+  notes              String        @default("")
+  youtubeUrl         String
+  youtubeId          String
+  thumbnailMediaId   String?
+  durationSeconds    Int?
+  recordedOn         DateTime?
+  sortOrder          Int           @default(0)
+  status             ContentStatus @default(DRAFT)
+  publishedAt        DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@unique([seriesId, slug])
+  @@unique([seriesId, youtubeId])
+  @@index([seriesId, sortOrder])
+  @@index([status, publishedAt])
 }
 
 model Media {

@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
+import { parseYoutubeUrl } from "@/lib/youtube";
 
 export function sha256(value: string) {
   return createHash("sha256").update(value).digest("hex");
@@ -38,14 +39,13 @@ export function safeAdminPath(value: string | null | undefined) {
   return value;
 }
 
-const YOUTUBE = /^(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/watch\?v=|youtube\.com\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{6,20})(?:[?&#].*)?$/;
 const VIMEO = /^(?:https?:\/\/)?(?:www\.)?vimeo\.com\/(\d{5,12})(?:[/?#].*)?$/;
 
 export function embedSrc(url: string) {
   const value = url.trim();
   if (!value) return null;
-  const youtube = value.match(YOUTUBE);
-  if (youtube) return `https://www.youtube-nocookie.com/embed/${youtube[1]}`;
+  const youtube = parseYoutubeUrl(value);
+  if (youtube.ok) return `https://www.youtube-nocookie.com/embed/${youtube.id}`;
   const vimeo = value.match(VIMEO);
   if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
   return null;

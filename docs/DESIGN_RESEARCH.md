@@ -41,3 +41,18 @@
 ## מה יושם
 
 העמוד בנוי כמגזין מוסדי: פתיחה שקטה, שלושה תחומים, מפתח נושאים, ואחר כך פנייה קצרה. לוח הניהול הוא עמודה קבועה ורשימות סטטוס, בלי לוח בקרה של מוצר עסקי. התפריט הנייד הוא מסך מלא עם כותרות גדולות, בעקבות דפוס התפריט של [Zara](https://mobbin.com/screens/fab9fd81-4397-423b-a03a-0c5c778c92fa) ו־[Open](https://mobbin.com/screens/c59ad58b-6c05-4fae-a3ec-18897e0fbae1), בלי עמודות קמעונאיות.
+
+## ספריית שיעורים
+
+המחקר נעשה שוב ב־Mobbin עבור שלב השיעורים. אומצו דפוסים, לא מותגים.
+
+- [Optimal Workshop](https://mobbin.com/screens/6be600dd-bc7c-4c52-97ea-d6bb8b25053a) — העמוד בהיר, הנגן גדול, ורשימת השיעורים לצידו עם סימון השיעור הנוכחי. זה המבנה של עמוד הסדרה.
+- [Skillshare](https://mobbin.com/screens/ce6bd4c3-a5bf-4936-9052-271f2415fe4b) — רשימה ממוספרת עם משך. המספור והמשך אומצו. ערכת הצבע הכהה, התגים והתעודות נדחו.
+- [MasterClass](https://mobbin.com/screens/108736f1-f3ee-4aa6-95d7-b09ad23992ca) — תמונות ממוזערות לצד הנגן. המעטפת הקולנועית ומעקב ההתקדמות נדחו.
+- [Codecademy](https://mobbin.com/screens/a78c223e-f64b-4646-b988-6db400e268d7) — רשימת תכנים ומשך. נלקח רק רעיון הרשימה.
+- [Contra](https://mobbin.com/screens/8d8214a3-8f37-4f5d-9e70-7ea7c2520004) ו־[Canva](https://mobbin.com/screens/faa63178-3e85-4241-9597-8388bc3abf2d) — רשת כרטיסים וסינון. נדחו הצבעים הזוהרים והתעודות. הספרייה משתמשת בכרטיס שקט, חיפוש ושבבי קטגוריה.
+- [Searchable](https://mobbin.com/screens/47ea7de3-5736-4f5e-ab16-27a5e5c7b7c7) ו־[Dropbox Dash](https://mobbin.com/screens/58f49bf7-a0c7-4982-ba16-b2a9f376a809) — חיפוש, סטטוס ופרסום. רשימת הסדרות היא כרטיסים עם הפעולות האלה.
+- [Intercom](https://mobbin.com/screens/c5dc592f-7445-48b3-aec1-5a008218ce1a) ו־[Shopify](https://mobbin.com/screens/4da9f133-c769-438e-bbde-4a514861f2b6) נצפו כטבלאות צפופות ולא אומצו.
+- [Magnific](https://mobbin.com/screens/dc3ba845-27ec-4218-a999-90b79c841999) ו־[Adobe Express](https://mobbin.com/screens/04d727d2-df72-4644-8ea3-6cb3cf96d160) נצפו ולא אומצו.
+
+הנגן אינו מתחיל לבד. התמונה הממוזערת הציבורית היא תמונת השער שלנו או משטח כהה, בלי לפנות ליוטיוב לפני הלחיצה. העורך נשאר Markdown מסונן, כמו במאמרים, עם כפתורי כותרת, הדגשה ורשימה.
