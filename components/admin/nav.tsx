@@ -11,7 +11,7 @@ export function AdminNav() {
       {ADMIN_NAV.map((item) => {
         const active = item.href === "/admin" ? pathname === "/admin" : pathname === item.href || pathname.startsWith(`${item.href}/`);
         return (
-          <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`inline-flex h-11 shrink-0 items-center px-3 text-sm ${active ? "bg-white/10 text-ivory" : "text-ivory/75 hover:text-ivory"}`}>
+          <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`inline-flex h-11 shrink-0 items-center rounded-xl px-3 text-sm ${active ? "bg-white/10 text-ivory" : "text-ivory/75 hover:bg-white/5 hover:text-ivory"}`}>
             {item.label}
           </Link>
         );

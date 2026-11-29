@@ -68,7 +68,7 @@ export default async function LessonsLibraryPage({ searchParams }: { searchParam
       </div>
 
       {result.total === 0 ? (
-        <section className="mx-auto mt-12 max-w-2xl border border-line bg-paper px-6 py-12 text-center">
+        <section className="mx-auto mt-12 max-w-2xl rounded-2xl border border-line bg-paper px-6 py-12 text-center shadow-sm">
           <h2 className="font-serif text-3xl text-navy">השיעורים יופיעו כאן לאחר פרסומם</h2>
           <p className="mt-4 leading-8 text-muted">עדיין אין סדרות שיעורים שפורסמו{q || category ? " לפי החיפוש הזה" : ""}. כשהרב יפרסם שיעור, הוא יוצג כאן לצפייה בזמן שנוח לכם.</p>
         </section>

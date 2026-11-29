@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { youtubeEmbedUrl, youtubeWatchUrl } from "@/lib/youtube";
+import { CoverImage } from "@/components/site/cover-image";
+import { youtubeEmbedUrl, youtubeThumbnailUrl, youtubeWatchUrl } from "@/lib/youtube";
 
 export function LessonPlayer({ videoId, title }: { videoId: string; title: string }) {
   const [active, setActive] = useState(false);
@@ -15,12 +16,12 @@ export function LessonPlayer({ videoId, title }: { videoId: string; title: strin
   const embed = youtubeEmbedUrl(videoId);
   const watch = youtubeWatchUrl(videoId);
   if (!embed || !watch) {
-    return <p className="border border-line bg-paper p-6 leading-8">לא ניתן להציג את הסרטון.</p>;
+    return <p className="rounded-2xl border border-line bg-paper p-6 leading-8 shadow-sm">לא ניתן להציג את הסרטון.</p>;
   }
 
   return (
     <div>
-      <div className="aspect-video w-full overflow-hidden bg-navy">
+      <div className="aspect-video w-full overflow-hidden rounded-2xl bg-navy shadow-[0_18px_40px_-24px_rgba(20,38,61,0.65)]">
         {active ? (
           <iframe
             className="size-full"
@@ -31,12 +32,18 @@ export function LessonPlayer({ videoId, title }: { videoId: string; title: strin
             allowFullScreen
           />
         ) : (
-          <button type="button" className="flex size-full flex-col items-center justify-center gap-4 px-6 text-center text-ivory" onClick={() => setActive(true)}>
-            <span className="flex size-16 items-center justify-center rounded-full border border-gold" aria-hidden="true">
-              <svg viewBox="0 0 16 16" className="ms-1 size-5"><path d="M5 3.5 L12.5 8 L5 12.5 Z" fill="currentColor" /></svg>
+          <button type="button" className="relative flex size-full items-center justify-center text-ivory" onClick={() => setActive(true)}>
+            <span className="absolute inset-0">
+              <CoverImage src={youtubeThumbnailUrl(videoId)} mark="corner" />
             </span>
-            <span className="font-serif text-2xl">הפעלת השיעור</span>
-            <span className="max-w-md text-sm text-ivory/80">הסרטון ייטען רק לאחר לחיצה, מיוטיוב.</span>
+            <span className="absolute inset-0 bg-navy/30" aria-hidden="true" />
+            <span className="relative flex flex-col items-center gap-4 px-6 text-center">
+              <span className="flex size-16 items-center justify-center rounded-full bg-ivory text-navy shadow-[0_10px_30px_rgba(0,0,0,0.28)] sm:size-20" aria-hidden="true">
+                <svg viewBox="0 0 16 16" className="ms-1 size-6 sm:size-7"><path d="M5 3.2 L12.8 8 L5 12.8 Z" fill="currentColor" /></svg>
+              </span>
+              <span className="font-serif text-2xl drop-shadow">הפעלת השיעור</span>
+              <span className="max-w-md text-sm text-ivory/90">הסרטון ייטען רק לאחר לחיצה, מיוטיוב.</span>
+            </span>
           </button>
         )}
       </div>

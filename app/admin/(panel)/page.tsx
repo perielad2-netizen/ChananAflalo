@@ -28,7 +28,7 @@ export default async function DashboardPage() {
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {cards.map(([label, count, href]) => (
           <li key={label}>
-            <Link href={href} className="block border border-line bg-white p-5">
+            <Link href={href} className="block rounded-2xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5">
               <p className="text-sm text-muted">{label}</p>
               <p className="mt-2 font-serif text-4xl text-navy">{count}</p>
             </Link>

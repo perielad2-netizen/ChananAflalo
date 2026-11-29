@@ -29,7 +29,7 @@ export function Header({ items, siteName, subtitle, showInquiry = true }: { item
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ivory">
+    <header className="sticky top-0 z-40 border-b border-line bg-ivory shadow-[0_10px_30px_-24px_rgba(20,38,61,0.8)]">
       <div className="h-1 bg-navy" aria-hidden="true">
         <div className="h-full w-24 bg-gold" />
       </div>
@@ -49,14 +49,14 @@ export function Header({ items, siteName, subtitle, showInquiry = true }: { item
             );
           })}
           {showInquiry ? (
-            <Link href="/צור-קשר" className="focus-gold rounded-sm bg-navy px-4 py-2 text-sm text-ivory">
+            <Link href="/צור-קשר" className="focus-gold rounded-full bg-navy px-4 py-2 text-sm text-ivory shadow-sm">
               פנייה לרב
             </Link>
           ) : null}
         </nav>
         <button
           type="button"
-          className="ms-auto inline-flex size-11 items-center justify-center border border-line text-navy min-[1180px]:hidden"
+          className="ms-auto inline-flex size-11 items-center justify-center rounded-xl border border-line text-navy min-[1180px]:hidden"
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setMenuPath(pathname)}

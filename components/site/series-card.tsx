@@ -32,7 +32,7 @@ export function SeriesCard({
   image: string;
 }) {
   return (
-    <article className="flex h-full flex-col border border-line bg-white">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_16px_40px_-28px_rgba(20,38,61,0.55)]">
       <div className="aspect-video bg-navy">
         <CoverImage src={image} />
       </div>

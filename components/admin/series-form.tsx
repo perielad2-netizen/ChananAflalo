@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { saveSeries } from "@/app/actions/lessons";
 import { ImagePicker } from "@/components/admin/image-picker";
+import { CoverImage } from "@/components/site/cover-image";
 import { idleForm } from "@/lib/forms";
 
 type CategoryOption = { id: string; name: string };
@@ -83,8 +84,7 @@ export function SeriesForm({ series, categories }: { series: SeriesDraft | null;
       <div>
         <ImagePicker name="cover" label="תמונת שער" />
         {series?.coverUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={series.coverUrl} alt="" className="mt-3 aspect-video w-full max-w-sm object-cover" />
+          <div className="mt-3 aspect-video w-full max-w-sm overflow-hidden rounded-2xl"><CoverImage src={series.coverUrl} /></div>
         ) : null}
       </div>
       <label className="block">
@@ -99,7 +99,7 @@ export function SeriesForm({ series, categories }: { series: SeriesDraft | null;
         <input type="checkbox" name="featured" defaultChecked={series?.featured ?? false} />
         <span>הצגה בעמוד הבית</span>
       </label>
-      <fieldset className="space-y-4 border border-line p-4">
+      <fieldset className="space-y-4 rounded-2xl border border-line p-4">
         <legend className="px-2 text-sm text-navy">הגדרות SEO</legend>
         <label className="block">
           <span className="text-sm text-navy">כותרת למנועי חיפוש</span>

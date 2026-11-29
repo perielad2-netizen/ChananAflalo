@@ -29,6 +29,18 @@ body {
   background: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-heebo), "Heebo", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+button,
+input[type="submit"] {
+  border-radius: 0.75rem;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+textarea,
+select {
+  border-radius: 0.75rem;
 }
 
 ::placeholder {

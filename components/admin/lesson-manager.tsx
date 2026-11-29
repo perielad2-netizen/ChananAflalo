@@ -4,6 +4,7 @@ import { useActionState, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { addLessonsBulk, deleteLesson, lookupYoutubeTitle, moveLesson, reorderLessons, saveLesson, setLessonStatus } from "@/app/actions/lessons";
 import { ImagePicker } from "@/components/admin/image-picker";
+import { CoverImage } from "@/components/site/cover-image";
 import { idleForm, type FormState } from "@/lib/forms";
 import { duplicateIds, isYoutubeId, parseYoutubeUrl } from "@/lib/youtube";
 
@@ -23,12 +24,8 @@ export type EditableLesson = {
 type BulkRow = { key: string; url: string; id: string; title: string; summary: string; error: string };
 
 function VideoThumb({ id }: { id: string }) {
-  const [failed, setFailed] = useState(false);
-  if (!isYoutubeId(id) || failed) return <div className="flex aspect-video w-36 items-center justify-center bg-navy text-xs text-ivory">תצוגה</div>;
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" referrerPolicy="no-referrer" className="aspect-video w-36 object-cover" onError={() => setFailed(true)} />
-  );
+  if (!isYoutubeId(id)) return <div className="aspect-video w-36 overflow-hidden rounded-xl"><CoverImage src="" compact /></div>;
+  return <div className="aspect-video w-36 overflow-hidden rounded-xl"><CoverImage src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} compact /></div>;
 }
 
 function LessonCard({ lesson, seriesId, position, total }: { lesson: EditableLesson; seriesId: string; position: number; total: number }) {
@@ -44,15 +41,14 @@ function LessonCard({ lesson, seriesId, position, total }: { lesson: EditableLes
   const ok = state.message ? state.ok : deleteState.ok;
 
   return (
-    <article className="border border-line bg-white p-4" draggable={!dirty} onDragStart={(event) => event.dataTransfer.setData("text/plain", lesson.id)} data-lesson-id={lesson.id}>
+    <article className="rounded-2xl border border-line bg-white p-4 shadow-sm" draggable={!dirty} onDragStart={(event) => event.dataTransfer.setData("text/plain", lesson.id)} data-lesson-id={lesson.id}>
       <div className="flex flex-wrap items-start gap-4">
-        <button type="button" className="cursor-grab px-2 text-muted" aria-label={`גרירת ${lesson.title}`} title="גרירה לשינוי סדר">☰</button>
+        <button type="button" className="mt-2 cursor-grab rounded-lg px-2 text-lg text-muted" aria-label={`גרירת ${lesson.title}`} title="גרירה לשינוי סדר">☰</button>
         {lesson.thumbnailUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={lesson.thumbnailUrl} alt="" className="aspect-video w-36 object-cover" />
+          <div className="aspect-video w-36 overflow-hidden rounded-xl"><CoverImage src={lesson.thumbnailUrl} compact /></div>
         ) : <VideoThumb id={lesson.youtubeId} />}
         <div className="min-w-0 flex-1">
-          <p className="text-sm text-muted">{lesson.status === "PUBLISHED" ? "פורסם" : "טיוטה"}{lesson.duration ? ` · ${lesson.duration}` : ""}</p>
+          <p className="text-sm text-muted"><span className={`rounded-full px-2 py-0.5 text-xs ${lesson.status === "PUBLISHED" ? "bg-teal-soft text-teal" : "bg-gold/20 text-gold-deep"}`}>{lesson.status === "PUBLISHED" ? "פורסם" : "טיוטה"}</span>{lesson.duration ? ` · ${lesson.duration}` : ""}</p>
           <h3 className="font-serif text-2xl text-navy">{lesson.title}</h3>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -228,7 +224,7 @@ export function LessonManager({ seriesId, lessons, existingIds }: { seriesId: st
     <section className="mt-12">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-serif text-3xl text-navy">שיעורי הסדרה</h2>
-        <button type="button" className="h-11 border border-navy px-4" onClick={() => dialogRef.current?.showModal()}>הוספת מספר סרטונים</button>
+        <button type="button" className="h-11 border border-navy px-4 shadow-sm" onClick={() => dialogRef.current?.showModal()}>הוספת מספר סרטונים</button>
       </div>
       {notice?.message ? <p role={notice.ok ? "status" : "alert"} className="mt-4 text-sm">{notice.message}</p> : null}
       <div className="mt-6 space-y-4">
@@ -240,7 +236,7 @@ export function LessonManager({ seriesId, lessons, existingIds }: { seriesId: st
         ))}
       </div>
 
-      <form onSubmit={submitSingle} className="mt-8 space-y-4 border border-line bg-paper p-5">
+      <form onSubmit={submitSingle} className="mt-8 space-y-4 rounded-2xl border border-line bg-paper p-5 shadow-sm">
         <h3 className="font-serif text-2xl text-navy">הוספת שיעור</h3>
         <input type="hidden" name="seriesId" value={seriesId} />
         <label className="block">

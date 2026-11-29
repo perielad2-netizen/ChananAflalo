@@ -63,7 +63,7 @@ export default async function HomePage() {
           <p className="mt-4 max-w-2xl leading-8 text-muted">שלושה אפיקים, וכל אחד מהם מוביל לעמוד נפרד שניתן לעדכן מתוך לוח הניהול.</p>
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {areas.map((area, index) => (
-              <article key={area.id} className="flex h-full flex-col border border-line bg-ivory p-7">
+              <article key={area.id} className="flex h-full flex-col rounded-2xl border border-line bg-ivory p-7 shadow-[0_16px_40px_-28px_rgba(20,38,61,0.45)]">
                 <p className="font-serif text-gold-deep">{letters[index] ?? ""}</p>
                 <h3 className="mt-4 font-serif text-3xl text-navy">{area.kicker || area.title}</h3>
                 <p className="mt-4 flex-1 leading-8">{area.summary}</p>
@@ -113,7 +113,7 @@ export default async function HomePage() {
           </div>
           <ul className="mt-8 grid gap-6 md:grid-cols-3">
             {articles.slice(0, 3).map((article) => (
-              <li key={article.id} className="border border-line bg-paper p-6">
+              <li key={article.id} className="rounded-2xl border border-line bg-paper p-6 shadow-sm">
                 <p className="text-sm text-muted">{formatDate(article.publishedAt)}</p>
                 <h3 className="mt-3 font-serif text-2xl text-navy"><Link href={`/מאמרים/${article.slug}`}>{article.title}</Link></h3>
                 <p className="mt-3 leading-7 text-muted">{article.excerpt}</p>

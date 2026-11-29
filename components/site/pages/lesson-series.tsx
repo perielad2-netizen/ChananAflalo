@@ -73,7 +73,7 @@ export default async function LessonSeriesPage({
         <Link href={`/שיעורי-תורה/${series.slug}`}>{series.title}</Link>
         {selected && lessonSlug ? <span> / {selected.title}</span> : null}
       </nav>
-      <header className="mt-4 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_16rem]">
+      <header className="mt-4 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_16rem]">
         <div>
           {series.category ? <p className="text-sm text-gold-deep">{series.category.name}</p> : null}
           <h1 className="mt-2 font-serif text-3xl text-navy sm:text-4xl">{series.title}</h1>
@@ -85,13 +85,13 @@ export default async function LessonSeriesPage({
           {body ? <div className="prose-site mt-6 leading-8" dangerouslySetInnerHTML={{ __html: body }} /> : null}
         </div>
         {cover ? (
-          <div className="aspect-video w-full bg-navy">
+          <div className="hidden aspect-video w-full overflow-hidden rounded-2xl bg-navy shadow-sm lg:block">
             <CoverImage src={cover} />
           </div>
         ) : null}
       </header>
 
-      <div className="mt-6 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_18rem] lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="min-w-0">
           {selected ? (
             <>
@@ -118,20 +118,29 @@ export default async function LessonSeriesPage({
             <p className="border border-line bg-paper px-6 py-8 leading-8">השיעורים בסדרה זו עדיין לא פורסמו.</p>
           )}
         </div>
-        <ol className="border border-line bg-white" aria-label="רשימת השיעורים">
+        <ol className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm" aria-label="רשימת השיעורים">
           {lessons.length === 0 ? <li className="px-4 py-5 text-sm text-muted">אין שיעורים זמינים.</li> : null}
           {lessons.map((lesson, lessonIndex) => {
             const active = selected?.id === lesson.id;
             const href = `/שיעורי-תורה/${series.slug}/${lesson.slug}${preview ? "?preview=1" : ""}`;
             return (
-              <li key={lesson.id} className={active ? "border-s-2 border-gold bg-paper" : "border-s-2 border-transparent"}>
-                <Link href={href} aria-current={active ? "true" : undefined} className="flex items-start justify-between gap-3 px-4 py-3">
-                  <span>
-                    <span className="text-sm text-muted">{lessonIndex + 1}</span>
-                    <span className="mt-1 block font-serif text-lg text-navy">{lesson.title}</span>
-                    {lesson.status === "DRAFT" ? <span className="text-xs text-gold-deep">טיוטה</span> : null}
+              <li key={lesson.id} className={active ? "border-s-4 border-gold bg-paper" : "border-s-4 border-transparent"}>
+                <Link href={href} aria-current={active ? "true" : undefined} className="flex items-center gap-3 px-3 py-3">
+                  <span className="relative w-20 shrink-0 overflow-hidden rounded-lg bg-navy">
+                    <span className="block aspect-video">
+                      <CoverImage src={youtubeThumbnailUrl(lesson.youtubeId)} compact />
+                    </span>
+                    <span className={`absolute inset-0 flex items-center justify-center ${active ? "bg-navy/20" : "bg-navy/25"}`} aria-hidden="true">
+                      <span className={`flex size-6 items-center justify-center rounded-full ${active ? "bg-gold text-navy" : "bg-ivory/90 text-navy"}`}>
+                        <svg viewBox="0 0 16 16" className="ms-0.5 size-3"><path d="M5 3.2 L12.6 8 L5 12.8 Z" fill="currentColor" /></svg>
+                      </span>
+                    </span>
                   </span>
-                  {lesson.durationSeconds ? <span className="shrink-0 text-sm text-muted">{formatDuration(lesson.durationSeconds)}</span> : null}
+                  <span className="min-w-0 flex-1">
+                    <span className="text-xs text-muted">{lessonIndex + 1}{lesson.status === "DRAFT" ? " · טיוטה" : ""}</span>
+                    <span className="mt-0.5 block truncate font-serif text-base text-navy">{lesson.title}</span>
+                  </span>
+                  {lesson.durationSeconds ? <span className="shrink-0 text-xs text-muted">{formatDuration(lesson.durationSeconds)}</span> : null}
                 </Link>
               </li>
             );

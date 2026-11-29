@@ -12,7 +12,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-5 py-16 text-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/logo-given-vertical.png" alt="הרב חנן אפללו" className="h-44 w-auto" />
+      <img src="/brand/logo-given-vertical.png" alt="הרב חנן אפללו" className="h-40 w-auto" />
       <h1 className="mt-6 font-serif text-4xl text-navy">כניסת מנהל</h1>
       <p className="mt-3 text-sm leading-7 text-muted">הכניסה מיועדת למנהל האתר בלבד. אין הרשמה ציבורית.</p>
       <LoginForm nextPath={safeAdminPath(query.next)} changed={query.changed === "1"} />

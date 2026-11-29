@@ -57,12 +57,17 @@ export default async function LessonsAdminPage({ searchParams }: { searchParams:
             const cover = item.coverMediaId ? covers.get(item.coverMediaId) : undefined;
             const publishedCount = item.lessons.filter((lesson) => lesson.status === "PUBLISHED").length;
             return (
-              <li key={item.id} className="flex flex-col border border-line bg-white">
+              <li key={item.id} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
                 <div className="flex gap-4 p-4">
                   {cover ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={`/media/${cover.id}`} alt="" className="aspect-video w-32 object-cover" />
-                  ) : <div className="flex aspect-video w-32 items-center justify-center bg-navy text-sm text-ivory">סדרה</div>}
+                  ) : (
+                    <div className="flex aspect-video w-32 items-center justify-center rounded-xl bg-[radial-gradient(circle_at_50%_40%,#243e5c,#14263d)]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/brand/logo-given-vertical.png" alt="" className="h-12 w-auto rounded-md bg-ivory p-0.5" />
+                    </div>
+                  )}
                   <div className="min-w-0">
                     <p className="text-sm text-muted">{item.status === "PUBLISHED" ? "פורסמה" : "טיוטה"}{item.featured ? " · מוצגת בעמוד הבית" : ""}{item.category ? ` · ${item.category.name}` : ""}</p>
                     <h2 className="mt-1 font-serif text-2xl text-navy">{item.title}</h2>
