@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { renderMarkdown } from "@/lib/markdown";
 import { readNav, sectionKeyForPath, visibleNav } from "@/lib/nav";
 import { contrastRatio, embedSrc, isRateLimited, isSafeSlug, passwordIssues, robotsFor, safeAdminPath, sameOrigin, slugify } from "@/lib/security";
-import { inquiryLetter, readSmtpConfig } from "@/lib/mail";
+import { inquiryNotice, readSmtpConfig } from "@/lib/mail";
 import { isContact, parseInquiry } from "@/lib/validation";
 
 describe("inquiry validation", () => {
@@ -53,11 +53,12 @@ describe("inquiry validation", () => {
     if (!tooLong.ok) expect(tooLong.errors.message).toBeTruthy();
   });
 
-  it("builds the site message and requires complete mail parameters", () => {
-    const letter = inquiryLetter({ name: "דנה לוי", contact: "050-1234567", topic: "", message: "שלום מהאתר", preferredMethod: "PHONE" });
-    expect(letter.subject).toBe("פנייה חדשה מהאתר");
-    expect(letter.text).toContain("שלום מהאתר");
-    expect(letter.text).toContain("טלפון");
+  it("sends a notice without the inquiry details", () => {
+    const letter = inquiryNotice();
+    expect(letter.subject).toBe("פנייה חדשה באתר");
+    expect(letter.text).toContain("אינם כלולים");
+    expect(letter.text).not.toContain("דנה");
+    expect(letter.text).not.toContain("050");
     expect(readSmtpConfig({})).toBeNull();
     expect(readSmtpConfig({
       SMTP_HOST: "smtp.gmail.com",

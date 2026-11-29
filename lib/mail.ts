@@ -2,15 +2,7 @@ import net from "node:net";
 import tls from "node:tls";
 import { logEvent } from "@/lib/env";
 
-const TIMEOUT_MS = 8000;
-
-export type InquiryLetterInput = {
-  name: string;
-  contact: string;
-  topic: string;
-  message: string;
-  preferredMethod: string;
-};
+const TIMEOUT_MS = 20000;
 
 export type SmtpConfig = {
   host: string;
@@ -24,21 +16,10 @@ function mailbox(value: string) {
   return /^[^\s@<>"]+@[^\s@<>"]+$/.test(value);
 }
 
-export function inquiryLetter(input: InquiryLetterInput) {
-  const method = input.preferredMethod === "PHONE" ? "טלפון" : input.preferredMethod === "EMAIL" ? "דוא״ל" : "טלפון או דוא״ל";
+export function inquiryNotice() {
   return {
-    subject: "פנייה חדשה מהאתר",
-    text: [
-      "פנייה חדשה מהאתר",
-      "",
-      `שם: ${input.name}`,
-      `פרט קשר: ${input.contact}`,
-      `תחום: ${input.topic || "לא נבחר"}`,
-      `אופן קשר: ${method}`,
-      "",
-      "ההודעה:",
-      input.message || "לא נכתבה הודעה.",
-    ].join("\n"),
+    subject: "פנייה חדשה באתר",
+    text: "התקבלה פנייה חדשה באתר. הפרטים נמצאים בניהול ואינם כלולים בהודעה זו.",
   };
 }
 
@@ -53,16 +34,19 @@ export function readSmtpConfig(env: Record<string, string | undefined> = process
   return { host, port, user, pass, from };
 }
 
-export async function deliverInquiry(input: InquiryLetterInput & { to: string }) {
+export async function deliverInquiry(toAddress: string) {
   const config = readSmtpConfig();
-  const to = input.to.trim();
-  if (!config || !mailbox(to)) return;
-  const letter = inquiryLetter(input);
+  const to = toAddress.trim();
+  if (!config || !mailbox(to)) return "skipped";
+  const notice = inquiryNotice();
   try {
-    await sendSmtp(config, { to, subject: letter.subject, text: letter.text });
+    await sendSmtp(config, { to, subject: notice.subject, text: notice.text });
     logEvent("inquiry_mail_sent");
-  } catch {
-    logEvent("inquiry_mail_failed");
+    return "sent";
+  } catch (error) {
+    const reason = error instanceof Error && /^smtp_[a-z]+$/.test(error.message) ? error.message : "smtp_failed";
+    logEvent("inquiry_mail_failed", { reason });
+    return reason;
   }
 }
 
@@ -123,6 +107,7 @@ function sendSmtp(config: SmtpConfig, mail: { to: string; subject: string; text:
         if (code !== 220) return fail(new Error("smtp_starttls"));
         stage = "ehlo-secure";
         buffer = "";
+        socket.pause();
         const upgraded = tls.connect({ socket, servername: config.host }, () => {
           secure = upgraded;
           upgraded.on("data", onData);

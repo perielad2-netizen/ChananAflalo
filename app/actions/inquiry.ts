@@ -56,14 +56,7 @@ export async function submitInquiry(_previous: InquiryState, formData: FormData)
         contactHash,
       },
     });
-    await deliverInquiry({
-      to: settings.email,
-      name: parsed.data.name,
-      contact: parsed.data.contact,
-      topic: parsed.data.topic,
-      message: parsed.data.message,
-      preferredMethod: parsed.data.preferredMethod,
-    });
+    await deliverInquiry(settings.email);
   } catch {
     logEvent("inquiry_failed");
     return { ok: false, message: "השמירה לא הושלמה. נסו שוב בעוד זמן קצר.", errors: {} };
