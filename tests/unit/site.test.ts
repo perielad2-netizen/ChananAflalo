@@ -119,6 +119,7 @@ describe("navigation and indexing", () => {
     const flags = readNav({ contact: false, articles: false });
     const labels = visibleNav(flags).map((item) => item.label);
     expect(labels).not.toContain("צור קשר");
+    expect(visibleNav(readNav({})).map((item) => item.label)).not.toContain("צור קשר");
     expect(labels).not.toContain("מאמרים");
     expect(labels).toContain("שיעורי תורה");
     expect(labels).toContain("ספרי הרב");

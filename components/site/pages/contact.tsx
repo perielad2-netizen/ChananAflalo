@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  return { title: "צור קשר", description: settings.inquiryIntro, alternates: { canonical: "/צור-קשר" } };
+  return { title: "פנייה לרב", description: settings.inquiryIntro, alternates: { canonical: "/צור-קשר" } };
 }
 
 export default async function ContactPage() {

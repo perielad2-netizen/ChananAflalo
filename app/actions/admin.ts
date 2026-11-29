@@ -46,6 +46,7 @@ export async function saveSettings(_previous: FormState, formData: FormData): Pr
   await requireAdmin();
   const nav = defaultNav();
   for (const key of NAV_KEYS) nav[key] = formData.get(`nav_${key}`) === "on";
+  nav.contact = true;
   const topics = splitTopics(readText(formData, "inquiryTopics", 2000));
   const retention = Number(readText(formData, "retentionDays", 5));
   if (!Number.isInteger(retention) || retention < 7 || retention > 3650) {

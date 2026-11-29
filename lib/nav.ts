@@ -43,7 +43,6 @@ export const PUBLIC_NAV: PublicNavItem[] = [
   { href: "/ספרי-הרב", label: "ספרי הרב", key: "books" },
   { href: "/מאמרים", label: "מאמרים", key: "articles" },
   { href: "/שאלות-ותשובות", label: "שאלות ותשובות", key: "sheelot" },
-  { href: "/צור-קשר", label: "צור קשר", key: "contact" },
 ];
 
 export function visibleNav(flags: NavFlags) {

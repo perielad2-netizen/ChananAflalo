@@ -48,7 +48,7 @@ export function Footer({ settings, items, channels }: { settings: Settings; item
               {whatsapp ? <li><a href={whatsapp}>וואטסאפ</a></li> : null}
               {channels.address ? <li>{channels.address}</li> : null}
               {!channels.phone && !channels.email && !whatsapp && !channels.address ? <li>פרטי ההתקשרות יפורסמו לאחר אישורם.</li> : null}
-              {items.some((item) => item.href === "/צור-קשר") ? <li><Link className="text-ivory underline decoration-gold underline-offset-4" href="/צור-קשר">שליחת פנייה</Link></li> : null}
+              <li><Link className="text-ivory underline decoration-gold underline-offset-4" href="/צור-קשר">פנייה לרב</Link></li>
             </ul>
           </div>
         </div>
