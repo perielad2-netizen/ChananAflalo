@@ -186,7 +186,6 @@ export default async function HomePage() {
           <div>
             <h2 className="font-serif text-3xl text-navy sm:text-4xl">{settings.inquiryTitle}</h2>
             <p className="mt-5 text-lg leading-8">{settings.inquiryIntro}</p>
-            <p className="mt-4 leading-8">את ההודעה כותבים בטופס ולוחצים על שליחה. אין צורך לפתוח תוכנת דוא״ל.</p>
             <p className="mt-4 text-sm leading-7 text-muted">{settings.footerNote}</p>
             {channels.phone || channels.email ? (
               <ul className="mt-6 space-y-4">
