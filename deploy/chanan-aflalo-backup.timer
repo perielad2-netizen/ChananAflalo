@@ -1,0 +1,13 @@
+[Unit]
+Description=Chanan Aflalo daily backup at 03:00 Israel time
+
+[Timer]
+# This server's systemd ignores Timezone=, and the host clock is UTC.
+# 03:00 in Israel is 01:00 UTC in winter and 00:00 UTC in summer.
+# The script runs only after 03:00 Asia/Jerusalem, and only once that day.
+OnCalendar=*-*-* 00,01:00:00
+Persistent=true
+Unit=chanan-aflalo-backup.service
+
+[Install]
+WantedBy=timers.target

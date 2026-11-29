@@ -48,10 +48,12 @@ curl -fsS http://127.0.0.1:28471/api/health
 ```bash
 cd /opt/chanan-aflalo
 set -a && . ./.env && set +a
-./deploy/backup.sh
+sh ./deploy/backup.sh
 ```
 
-שחזור מסד נעשה עם `pg_restore` אל מסד `chanan_aflalo` בלבד.
+`deploy/backup.sh` שומר `pg_dump` וארכיון מדיה, בודק ששניהם נקראים, ומוחק קבצים מקומיים ישנים מ־14 יום. שחזור מסד נעשה עם `pg_restore` אל מסד `chanan_aflalo` בלבד.
+
+טיימר `chanan-aflalo-backup.timer` מפעיל את `deploy/backup-daily.sh` בלי לעצור את האתר. שעון השרת הוא UTC והטיימר אינו מקבל אזור זמן, לכן הוא מתעורר ב־00:00 וב־01:00 UTC: אלה 03:00 בישראל בקיץ ובחורף. הסקריפט רץ רק אחרי 03:00 לפי Asia/Jerusalem, ורק פעם אחת באותו יום. אחר כך הוא מעתיק את התיקייה למאגר Restic נפרד ומוצפן, אם `/etc/chanan-aflalo/restic.env` קיים. הסיסמה ומפתחות הגישה נשארים בשרת ואינם נכנסים ל־Git.
 
 ## שלב 2
 
