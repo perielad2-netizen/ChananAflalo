@@ -23,12 +23,9 @@ Heebo לממשק ו־Frank Ruhl Libre לכותרות נבחרות. שתיהן נ
 
 ## לוגו
 
-הסמל המקורי משלב מגן דוד דק, מאזניים, קו פעימה קצר וספר פתוח. הוא שטוח ונשאר קריא בגודל קטן. הסמל החי באתר הוא רכיב SVG. קבצים סטטיים נמצאים ב־`public/brand`:
+האתר מציג את שני הלוגואים שנמסרו:
 
-- `emblem-light.svg` ו־`emblem-dark.svg` ו־`emblem-mono.svg`
-- `logo-horizontal-light.svg`, `logo-horizontal-dark.svg`, `logo-horizontal-mono.svg`
-- `logo-vertical-light.svg` ו־`logo-vertical-dark.svg`
-- גרסאות PNG תואמות, `og.png`, `favicon-32.png`
-- `app/icon.svg` ו־`app/apple-icon.png`
+- `public/brand/logo-given-horizontal.png` — הסמל האופקי, בכותרת ובתמונת השיתוף.
+- `public/brand/logo-given-vertical.png` — הסמל האנכי עם מגן הדוד, בכותרת התחתונה, במקום השמור לתצלום ובכניסת הניהול.
 
-אין דיוקן מומצא של הרב. עד שתימסר תמונה אמיתית מוצג משטח הסבר.
+הקבצים המקוריים שמורים ב־`assets/brand`. הרקע האחיד הוסר כדי שהסימן יישב על שנהב. אין דיוקן מומצא של הרב.

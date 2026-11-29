@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Emblem } from "@/components/site/emblem";
 
 type Item = { href: string; label: string };
 
@@ -34,13 +33,11 @@ export function Header({ items, siteName, subtitle, showInquiry = true }: { item
       <div className="h-1 bg-navy" aria-hidden="true">
         <div className="h-full w-24 bg-gold" />
       </div>
-      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center gap-4 px-5">
-        <Link href="/" className="flex min-w-0 items-center gap-3" aria-label={`${siteName}, ${subtitle}`}>
-          <Emblem className="size-11 shrink-0" />
-          <span className="min-w-0">
-            <span className="block truncate font-serif text-lg leading-none text-navy">{siteName}</span>
-            <span className="mt-1 hidden text-xs text-muted sm:block">{subtitle}</span>
-          </span>
+      <div className="mx-auto flex min-h-20 max-w-6xl items-center gap-4 px-5 py-2">
+        <Link href="/" className="shrink-0" aria-label={`${siteName}, ${subtitle}`}>
+          {/* The supplied lockup already contains the name and subtitle. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/logo-given-horizontal.png" alt="" className="h-16 w-auto sm:h-24" />
         </Link>
         <nav className="ms-auto hidden items-center gap-4 min-[1180px]:flex" aria-label="ניווט ראשי">
           {items.map((item) => {
@@ -73,7 +70,8 @@ export function Header({ items, siteName, subtitle, showInquiry = true }: { item
       {open ? (
         <div id="site-menu" className="fixed inset-0 z-50 flex flex-col bg-ivory px-6 py-5 min-[1180px]:hidden">
           <div className="flex items-center justify-between">
-            <Emblem className="size-11" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/logo-given-horizontal.png" alt="" className="h-16 w-auto" />
             <button ref={closeRef} type="button" className="inline-flex size-11 items-center justify-center border border-line" onClick={() => setMenuPath(null)}>
               <span className="sr-only">סגירת תפריט</span>
               <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">

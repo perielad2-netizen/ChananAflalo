@@ -1,4 +1,3 @@
-import { Emblem } from "@/components/site/emblem";
 import { LoginForm } from "@/components/admin/login-form";
 import { getCurrentAdmin } from "@/lib/auth";
 import { safeAdminPath } from "@/lib/security";
@@ -11,8 +10,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const query = await searchParams;
   if (admin) redirect(safeAdminPath(query.next));
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-5 py-16">
-      <Emblem className="size-16" />
+    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-5 py-16 text-center">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/logo-given-vertical.png" alt="הרב חנן אפללו" className="h-44 w-auto" />
       <h1 className="mt-6 font-serif text-4xl text-navy">כניסת מנהל</h1>
       <p className="mt-3 text-sm leading-7 text-muted">הכניסה מיועדת למנהל האתר בלבד. אין הרשמה ציבורית.</p>
       <LoginForm nextPath={safeAdminPath(query.next)} changed={query.changed === "1"} />

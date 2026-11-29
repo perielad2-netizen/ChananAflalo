@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Emblem } from "@/components/site/emblem";
 import { jerusalemYear } from "@/lib/format";
 import { whatsappHref, type Settings } from "@/lib/settings";
 
@@ -11,12 +10,9 @@ export function Footer({ settings, items, channels }: { settings: Settings; item
     <footer className="bg-navy text-ivory">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="flex items-center gap-3">
-            <Emblem tone="dark" className="size-12" />
-            <div>
-              <p className="font-serif text-xl leading-none">{settings.siteName}</p>
-              <p className="mt-2 text-sm text-ivory/80">{settings.subtitle}</p>
-            </div>
+          <div className="inline-block bg-ivory px-4 py-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/logo-given-vertical.png" alt={settings.siteName} className="h-40 w-auto" />
           </div>
           <p className="mt-5 max-w-xs text-sm leading-7 text-ivory/80">{settings.tagline}</p>
         </div>
