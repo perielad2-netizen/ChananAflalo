@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { saveSeries } from "@/app/actions/lessons";
 import { ImagePicker } from "@/components/admin/image-picker";
+import { SeriesVideos } from "@/components/admin/series-videos";
 import { CoverImage } from "@/components/site/cover-image";
 import { idleForm } from "@/lib/forms";
 
@@ -36,6 +37,7 @@ function insertMarkup(id: string, before: string, after: string) {
 export function SeriesForm({ series, categories }: { series: SeriesDraft | null; categories: CategoryOption[] }) {
   const [state, action, pending] = useActionState(saveSeries, idleForm);
   const [dirty, setDirty] = useState(false);
+  const [videosBusy, setVideosBusy] = useState(false);
 
   useEffect(() => {
     const onBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -111,9 +113,11 @@ export function SeriesForm({ series, categories }: { series: SeriesDraft | null;
       ) : (
         fields
       )}
+      {series ? null : <SeriesVideos onEdit={() => setDirty(true)} onBusy={setVideosBusy} />}
+      {videosBusy ? <p className="text-sm text-muted">מושכים את שמות הסרטונים. אפשר לשמור מיד אחר כך.</p> : null}
       <div className="flex flex-wrap gap-3">
-        <button name="intent" value="draft" disabled={pending} className="h-11 border border-navy px-4 text-navy disabled:opacity-70">{pending ? "שומר…" : "שמירת טיוטה"}</button>
-        <button name="intent" value="publish" disabled={pending} className="h-11 bg-navy px-4 text-ivory disabled:opacity-70">{pending ? "שומר…" : "שמירה ופרסום"}</button>
+        <button name="intent" value="draft" disabled={pending || videosBusy} className="h-11 border border-navy px-4 text-navy disabled:opacity-70">{pending ? "שומר…" : "שמירת טיוטה"}</button>
+        <button name="intent" value="publish" disabled={pending || videosBusy} className="h-11 bg-navy px-4 text-ivory disabled:opacity-70">{pending ? "שומר…" : "שמירה ופרסום"}</button>
         {series ? (
           <Link className="inline-flex h-11 items-center border border-line px-4" href={`/שיעורי-תורה/${series.slug}?preview=1`} target="_blank">תצוגה מקדימה</Link>
         ) : null}
@@ -127,7 +131,7 @@ export function SeriesForm({ series, categories }: { series: SeriesDraft | null;
           ביטול
         </Link>
       </div>
-      {series ? <p className="text-sm text-muted">המצב הנוכחי: {series.status === "PUBLISHED" ? "הסדרה מפורסמת" : "הסדרה בטיוטה"}. פרסום הסדרה אינו מפרסם שיעורים שנשמרו כטיוטה.</p> : <p className="text-sm text-muted">אחרי השמירה הראשונה אפשר להוסיף שיעורים וסרטונים.</p>}
+      {series ? <p className="text-sm text-muted">המצב הנוכחי: {series.status === "PUBLISHED" ? "הסדרה מפורסמת" : "הסדרה בטיוטה"}. פרסום הסדרה אינו מפרסם שיעורים שנשמרו כטיוטה.</p> : <p className="text-sm text-muted">הסדרה והסרטונים נשמרים יחד. הסרטונים נשמרים כטיוטה, ואפשר להוסיף עוד בעריכה.</p>}
     </form>
   );
 }

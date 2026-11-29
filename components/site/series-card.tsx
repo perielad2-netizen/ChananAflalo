@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { CoverImage } from "@/components/site/cover-image";
+import { YoutubeImage } from "@/components/site/youtube-image";
 import { formatDuration } from "@/lib/format";
 import { youtubeThumbnailUrl } from "@/lib/youtube";
 
 export function seriesCover(uploaded: string, youtubeId?: string) {
   return uploaded || youtubeThumbnailUrl(youtubeId ?? "");
+}
+
+function youtubeIdFromImage(image: string) {
+  return image.match(/i\.ytimg\.com\/vi\/([A-Za-z0-9_-]{11})\//)?.[1] ?? "";
 }
 
 export function seriesDuration(lessons: { durationSeconds: number | null }[]) {
@@ -31,10 +36,11 @@ export function SeriesCard({
   duration: string;
   image: string;
 }) {
+  const posterId = youtubeIdFromImage(image);
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_16px_40px_-28px_rgba(20,38,61,0.55)]">
       <div className="aspect-video bg-navy">
-        <CoverImage src={image} />
+        {posterId ? <YoutubeImage id={posterId} quality="high" /> : <CoverImage src={image} />}
       </div>
       <div className="flex flex-1 flex-col p-5">
         {category ? <p className="text-sm text-gold-deep">{category}</p> : null}

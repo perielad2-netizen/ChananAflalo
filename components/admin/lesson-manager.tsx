@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { addLessonsBulk, deleteLesson, lookupYoutubeTitle, moveLesson, reorderLessons, saveLesson, setLessonStatus } from "@/app/actions/lessons";
 import { ImagePicker } from "@/components/admin/image-picker";
 import { CoverImage } from "@/components/site/cover-image";
+import { YoutubeImage } from "@/components/site/youtube-image";
 import { idleForm, type FormState } from "@/lib/forms";
 import { duplicateIds, isYoutubeId, parseYoutubeUrl } from "@/lib/youtube";
 
@@ -25,7 +26,7 @@ type BulkRow = { key: string; url: string; id: string; title: string; summary: s
 
 function VideoThumb({ id }: { id: string }) {
   if (!isYoutubeId(id)) return <div className="aspect-video w-36 overflow-hidden rounded-xl"><CoverImage src="" compact /></div>;
-  return <div className="aspect-video w-36 overflow-hidden rounded-xl"><CoverImage src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} compact /></div>;
+  return <div className="aspect-video w-36 overflow-hidden rounded-xl"><YoutubeImage id={id} compact quality="compact" /></div>;
 }
 
 function LessonCard({ lesson, seriesId, position, total }: { lesson: EditableLesson; seriesId: string; position: number; total: number }) {

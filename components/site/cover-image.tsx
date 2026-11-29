@@ -25,17 +25,27 @@ function unavailable(image: HTMLImageElement) {
   return image.naturalWidth > 0 && image.naturalWidth < 200;
 }
 
-export function CoverImage({ src, className = "size-full object-cover", compact = false, mark = "center" }: { src: string; className?: string; compact?: boolean; mark?: "center" | "corner" }) {
+export function CoverImage({ src, className = "size-full object-cover", compact = false, mark = "center", onUnavailable }: { src: string; className?: string; compact?: boolean; mark?: "center" | "corner"; onUnavailable?: () => void }) {
   const imageRef = useRef<HTMLImageElement>(null);
+  const reported = useRef(false);
   const [failed, setFailed] = useState(false);
   const [current, setCurrent] = useState(src);
   if (current !== src) {
     setCurrent(src);
     setFailed(false);
   }
+  function fail() {
+    if (reported.current) return;
+    reported.current = true;
+    if (onUnavailable) onUnavailable();
+    else setFailed(true);
+  }
   useEffect(() => {
+    reported.current = false;
     const image = imageRef.current;
-    if (image?.complete && unavailable(image)) setFailed(true);
+    if (image?.complete && unavailable(image)) fail();
+    // The availability check only depends on the current address.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current]);
   if (!src || failed) return <BrandedMark compact={compact} mark={mark} />;
   return (
@@ -46,9 +56,9 @@ export function CoverImage({ src, className = "size-full object-cover", compact 
       alt=""
       referrerPolicy="no-referrer"
       className={className}
-      onError={() => setFailed(true)}
+      onError={() => fail()}
       onLoad={(event) => {
-        if (unavailable(event.currentTarget)) setFailed(true);
+        if (unavailable(event.currentTarget)) fail();
       }}
     />
   );

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseDuration } from "@/lib/format";
 import { LESSON_SPEAKER, isLessonPublic, publicLessonCount, seriesSearchText } from "@/lib/lesson-rules";
-import { duplicateIds, parseYoutubeUrl, youtubeEmbedUrl, youtubeThumbnailUrl, youtubeWatchUrl } from "@/lib/youtube";
+import { duplicateIds, parseYoutubeUrl, youtubeEmbedUrl, youtubeThumbnailSources, youtubeThumbnailUrl, youtubeWatchUrl } from "@/lib/youtube";
 
 describe("lesson series defaults", () => {
   it("keeps the speaker fixed and builds search text from the title and description", () => {
@@ -65,7 +65,13 @@ describe("youtube urls", () => {
   });
 
   it("builds embeds only from a validated id", () => {
-    expect(youtubeEmbedUrl(id)).toBe("https://www.youtube-nocookie.com/embed/abcdefghijk?rel=0");
+    expect(youtubeEmbedUrl(id)).toBe("https://www.youtube-nocookie.com/embed/abcdefghijk?rel=0&controls=1&fs=1&playsinline=1");
+    expect(youtubeThumbnailSources(id)).toEqual([
+      "https://i.ytimg.com/vi/abcdefghijk/maxresdefault.jpg",
+      "https://i.ytimg.com/vi/abcdefghijk/sddefault.jpg",
+      "https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg",
+    ]);
+    expect(youtubeThumbnailSources(id, "compact")[0]).toContain("sddefault.jpg");
     expect(youtubeWatchUrl(id)).toBe("https://www.youtube.com/watch?v=abcdefghijk");
     expect(youtubeEmbedUrl("short")).toBeNull();
     expect(youtubeEmbedUrl(`${id}<script>`)).toBeNull();

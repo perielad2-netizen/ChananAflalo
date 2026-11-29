@@ -33,13 +33,13 @@ async function signIn(page: Page) {
 
 test.beforeAll(async () => {
   const prisma = new PrismaClient({ datasources: { db: { url: testDatabase() } } });
-  await prisma.lessonSeries.deleteMany({ where: { title: { in: ["הלכה ורפואה", "הלכה ורפואה (עותק)"] } } });
+  await prisma.lessonSeries.deleteMany({ where: { title: { in: ["הלכה ורפואה", "הלכה ורפואה (עותק)", "בדיקת נגן מוטמע"] } } });
   await prisma.$disconnect();
 });
 
 test.afterAll(async () => {
   const prisma = new PrismaClient({ datasources: { db: { url: testDatabase() } } });
-  await prisma.lessonSeries.deleteMany({ where: { title: { in: ["הלכה ורפואה", "הלכה ורפואה (עותק)"] } } });
+  await prisma.lessonSeries.deleteMany({ where: { title: { in: ["הלכה ורפואה", "הלכה ורפואה (עותק)", "בדיקת נגן מוטמע"] } } });
   await prisma.$disconnect();
 });
 

@@ -74,7 +74,14 @@ export function isYoutubeId(value: string) {
 
 export function youtubeEmbedUrl(id: string) {
   if (!VIDEO_ID.test(id)) return null;
-  return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+  return `https://www.youtube-nocookie.com/embed/${id}?rel=0&controls=1&fs=1&playsinline=1`;
+}
+
+export function youtubeThumbnailSources(id: string, quality: "high" | "compact" = "high") {
+  if (!VIDEO_ID.test(id)) return [];
+  const base = `https://i.ytimg.com/vi/${id}`;
+  if (quality === "compact") return [`${base}/sddefault.jpg`, `${base}/hqdefault.jpg`];
+  return [`${base}/maxresdefault.jpg`, `${base}/sddefault.jpg`, `${base}/hqdefault.jpg`];
 }
 
 export function youtubeWatchUrl(id: string) {

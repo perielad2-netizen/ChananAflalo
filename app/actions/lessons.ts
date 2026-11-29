@@ -89,6 +89,8 @@ export async function saveSeries(_previous: FormState, formData: FormData): Prom
   const publish = formData.get("intent") === "publish";
   const existing = id ? await db.lessonSeries.findUnique({ where: { id } }) : null;
   if (id && !existing) return { ok: false, message: "הסדרה לא נמצאה." };
+  const draftVideos = existing ? null : draftLessons(formData);
+  if (draftVideos && !draftVideos.ok) return draftVideos;
   const cover = fileOf(formData, "cover");
   let coverMediaId = existing?.coverMediaId ?? null;
   if (cover) {
@@ -111,8 +113,25 @@ export async function saveSeries(_previous: FormState, formData: FormData): Prom
     publishedAt: publish ? existing?.publishedAt ?? new Date() : existing?.publishedAt ?? null,
   };
   if (!existing) {
-    const created = await db.lessonSeries.create({
-      data: { ...data, slug: await uniqueSeriesSlug(title) },
+    const slug = await uniqueSeriesSlug(title);
+    const usedSlugs = new Set<string>();
+    const created = await db.$transaction(async (tx) => {
+      const series = await tx.lessonSeries.create({ data: { ...data, slug } });
+      for (const [index, item] of (draftVideos?.items ?? []).entries()) {
+        await tx.lesson.create({
+          data: {
+            seriesId: series.id,
+            slug: takeSlug(item.title, usedSlugs),
+            title: item.title,
+            summary: item.summary,
+            youtubeUrl: item.url,
+            youtubeId: item.id,
+            sortOrder: index,
+            status: "DRAFT",
+          },
+        });
+      }
+      return series;
     });
     refreshLessons(created.slug);
     redirect(`/admin/lessons/${created.id}?saved=1`);
@@ -248,6 +267,46 @@ export async function saveLesson(_previous: FormState, formData: FormData): Prom
 }
 
 type BulkEntry = { url?: unknown; title?: unknown; summary?: unknown };
+
+function draftLessons(formData: FormData): { ok: true; items: { url: string; id: string; title: string; summary: string }[] } | { ok: false; message: string } {
+  const raw = readText(formData, "entries", 100_000);
+  if (!raw) return { ok: true, items: [] };
+  let entries: BulkEntry[];
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) throw new Error("invalid");
+    entries = parsed;
+  } catch {
+    return { ok: false, message: "רשימת הסרטונים אינה תקינה." };
+  }
+  if (entries.length > 50) return { ok: false, message: "ניתן להוסיף עד 50 סרטונים בפעם אחת." };
+  const seen = new Set<string>();
+  const items: { url: string; id: string; title: string; summary: string }[] = [];
+  const errors: string[] = [];
+  entries.forEach((entry, index) => {
+    const line = index + 1;
+    const url = typeof entry.url === "string" ? entry.url.trim() : "";
+    const title = typeof entry.title === "string" ? entry.title.trim().slice(0, 180) : "";
+    const summary = typeof entry.summary === "string" ? entry.summary.trim().slice(0, 1000) : "";
+    const video = parseYoutubeUrl(url);
+    if (!video.ok) {
+      errors.push(`שורה ${line}: ${video.message}`);
+      return;
+    }
+    if (seen.has(video.id)) {
+      errors.push(`שורה ${line}: הסרטון כבר מופיע ברשימה.`);
+      return;
+    }
+    if (title.length < 2) {
+      errors.push(`שורה ${line}: יש להזין שם לשיעור.`);
+      return;
+    }
+    seen.add(video.id);
+    items.push({ url, id: video.id, title, summary });
+  });
+  if (errors.length > 0) return { ok: false, message: errors.slice(0, 6).join(" ") };
+  return { ok: true, items };
+}
 
 export async function addLessonsBulk(_previous: FormState, formData: FormData): Promise<FormState> {
   await requireAdmin();

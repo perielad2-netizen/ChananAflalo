@@ -3,13 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/lessons/player";
 import { CoverImage } from "@/components/site/cover-image";
+import { YoutubeImage } from "@/components/site/youtube-image";
 import { SeriesCard, seriesCover, seriesDuration } from "@/components/site/series-card";
 import { getCurrentAdmin } from "@/lib/auth";
 import { formatDate, formatDuration } from "@/lib/format";
 import { LESSON_SPEAKER } from "@/lib/lesson-rules";
 import { getSeriesBySlug, listRelatedSeries, mediaByIds } from "@/lib/lessons";
 import { renderMarkdown } from "@/lib/markdown";
-import { youtubeThumbnailUrl } from "@/lib/youtube";
+import { isYoutubeId } from "@/lib/youtube";
 import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
@@ -59,9 +60,8 @@ export default async function LessonSeriesPage({
   const next = index >= 0 ? lessons[index + 1] : null;
   const body = series.body.trim() ? renderMarkdown(series.body) : "";
   const notes = selected?.notes.trim() ? renderMarkdown(selected.notes) : "";
-  const cover = series.coverMediaId && media.get(series.coverMediaId)
-    ? `/media/${series.coverMediaId}`
-    : youtubeThumbnailUrl(lessons.find((lesson) => lesson.status === "PUBLISHED")?.youtubeId ?? lessons[0]?.youtubeId ?? "");
+  const uploadedCover = series.coverMediaId && media.get(series.coverMediaId) ? `/media/${series.coverMediaId}` : "";
+  const coverVideoId = lessons.find((lesson) => lesson.status === "PUBLISHED")?.youtubeId ?? lessons[0]?.youtubeId ?? "";
 
   return (
     <main id="series-top" className="mx-auto max-w-6xl scroll-mt-32 px-5 pb-12 pt-5">
@@ -85,9 +85,9 @@ export default async function LessonSeriesPage({
           </p>
           {body ? <div className="prose-site mt-6 leading-8" dangerouslySetInnerHTML={{ __html: body }} /> : null}
         </div>
-        {cover ? (
+        {uploadedCover || isYoutubeId(coverVideoId) ? (
           <div className="hidden aspect-video w-full overflow-hidden rounded-2xl bg-navy shadow-sm lg:block">
-            <CoverImage src={cover} />
+            {uploadedCover ? <CoverImage src={uploadedCover} /> : <YoutubeImage id={coverVideoId} quality="high" />}
           </div>
         ) : null}
       </header>
@@ -127,9 +127,9 @@ export default async function LessonSeriesPage({
             return (
               <li key={lesson.id} className={active ? "border-s-4 border-gold bg-paper" : "border-s-4 border-transparent"}>
                 <Link href={href} aria-current={active ? "true" : undefined} className="flex items-center gap-3 px-3 py-3">
-                  <span className="relative w-20 shrink-0 overflow-hidden rounded-lg bg-navy">
+                  <span className="relative w-24 shrink-0 overflow-hidden rounded-lg bg-navy sm:w-28">
                     <span className="block aspect-video">
-                      <CoverImage src={youtubeThumbnailUrl(lesson.youtubeId)} compact />
+                      <YoutubeImage id={lesson.youtubeId} compact quality="compact" />
                     </span>
                     <span className={`absolute inset-0 flex items-center justify-center ${active ? "bg-navy/20" : "bg-navy/25"}`} aria-hidden="true">
                       <span className={`flex size-6 items-center justify-center rounded-full ${active ? "bg-gold text-navy" : "bg-ivory/90 text-navy"}`}>
