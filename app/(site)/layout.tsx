@@ -25,7 +25,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </main>
     );
   }
-  const items = visibleNav(settings.nav).filter((item) => item.key !== "lessons" || settings.lessonsVisible);
+  const items = visibleNav(settings.nav).filter((item) => (item.key !== "lessons" || settings.lessonsVisible) && (item.key !== "books" || settings.booksVisible));
   return (
     <>
       <a className="skip-link" href="#content">דילוג לתוכן</a>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BookBanner } from "@/components/site/book-banner";
 import { InquiryForm } from "@/components/site/inquiry-form";
 import { Portrait } from "@/components/site/portrait";
 import { SeriesCard, seriesCover, seriesDuration } from "@/components/site/series-card";
@@ -16,6 +17,7 @@ const letters = ["א׳", "ב׳", "ג׳"];
 export default async function HomePage() {
   const settings = await getSettings();
   const showLessons = settings.showLessonsHome && settings.nav.lessons && settings.lessonsVisible;
+  const showBooks = settings.showBooksHome && settings.nav.books && settings.booksVisible;
   const [areas, expertise, articles, questions, portrait, featuredSeries, recentLessons] = await Promise.all([
     getHubPages(),
     listChildPages("בית-ההוראה"),
@@ -76,6 +78,14 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {showBooks ? (
+        <BookBanner
+          title={settings.homeBooksTitle}
+          intro={settings.homeBooksIntro}
+          image={settings.homeBooksMediaId ? `/media/${settings.homeBooksMediaId}` : ""}
+        />
+      ) : null}
 
       {expertise.length > 0 ? (
         <section className="mx-auto max-w-6xl px-5 py-16">

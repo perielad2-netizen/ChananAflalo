@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/שאלות-ותשובות` },
     { url: `${base}/צור-קשר` },
     ...(settings.nav.lessons && settings.lessonsVisible ? [{ url: `${base}/שיעורי-תורה` }] : []),
+    ...(settings.nav.books && settings.booksVisible ? [{ url: `${base}/ספרי-הרב` }] : []),
     ...pages.map((page) => ({ url: `${base}/${page.slug}`, lastModified: page.updatedAt })),
     ...articles.map((article) => ({ url: `${base}/מאמרים/${article.slug}`, lastModified: article.updatedAt })),
     ...questions.map((question) => ({ url: `${base}/שאלות-ותשובות/${question.slug}`, lastModified: question.updatedAt })),

@@ -39,7 +39,7 @@ export function Header({ items, siteName, subtitle, showInquiry = true }: { item
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo-given-horizontal.png" alt="" className="block h-14 w-auto sm:h-20" />
         </Link>
-        <nav className="ms-auto hidden items-center gap-4 min-[1180px]:flex" aria-label="ניווט ראשי">
+        <nav className="ms-auto hidden items-center gap-3 min-[1360px]:flex" aria-label="ניווט ראשי">
           {items.map((item) => {
             const active = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -56,7 +56,7 @@ export function Header({ items, siteName, subtitle, showInquiry = true }: { item
         </nav>
         <button
           type="button"
-          className="ms-auto inline-flex size-11 items-center justify-center rounded-xl border border-line text-navy min-[1180px]:hidden"
+          className="ms-auto inline-flex size-11 items-center justify-center rounded-xl border border-line text-navy min-[1360px]:hidden"
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setMenuPath(pathname)}
@@ -68,7 +68,7 @@ export function Header({ items, siteName, subtitle, showInquiry = true }: { item
         </button>
       </div>
       {open ? (
-        <div id="site-menu" className="fixed inset-0 z-50 flex flex-col bg-ivory px-6 py-5 min-[1180px]:hidden">
+        <div id="site-menu" className="fixed inset-0 z-50 flex flex-col bg-ivory px-6 py-5 min-[1360px]:hidden">
           <div className="flex items-center justify-between">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo-given-horizontal.png" alt="" className="h-16 w-auto" />

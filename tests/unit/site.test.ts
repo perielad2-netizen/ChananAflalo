@@ -84,6 +84,8 @@ describe("navigation and indexing", () => {
     expect(labels).not.toContain("צור קשר");
     expect(labels).not.toContain("מאמרים");
     expect(labels).toContain("שיעורי תורה");
+    expect(labels).toContain("ספרי הרב");
+    expect(sectionKeyForPath("ספרי-הרב")).toBe("books");
     expect(sectionKeyForPath("הלכה-ורפואה/טהרת-המשפחה")).toBe("refuah");
     expect(sectionKeyForPath("שיעורי-תורה/סדרה")).toBe("lessons");
   });

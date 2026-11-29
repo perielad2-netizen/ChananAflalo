@@ -38,6 +38,16 @@ export type Settings = {
   showLessonsHome: boolean;
   homeLessonsTitle: string;
   homeLessonsIntro: string;
+  booksTitle: string;
+  booksIntro: string;
+  booksSeoTitle: string;
+  booksSeoDescription: string;
+  booksVisible: boolean;
+  showBooksHome: boolean;
+  homeBooksTitle: string;
+  homeBooksIntro: string;
+  homeBooksMediaId: string | null;
+  booksOrderPhone: string;
 };
 
 export function defaultSettings(): Settings {
@@ -82,6 +92,16 @@ export function defaultSettings(): Settings {
     showLessonsHome: true,
     homeLessonsTitle: "שיעורים נבחרים",
     homeLessonsIntro: "",
+    booksTitle: "ספרי הרב",
+    booksIntro: "גלו את ספרי הרב העוסקים בעולם ההלכה, הרפואה והמשפט העברי.",
+    booksSeoTitle: "",
+    booksSeoDescription: "",
+    booksVisible: true,
+    showBooksHome: true,
+    homeBooksTitle: "ספרי הרב חנן אפללו",
+    homeBooksIntro: "גלו את ספרי הרב העוסקים בעולם ההלכה, הרפואה והמשפט העברי.",
+    homeBooksMediaId: null,
+    booksOrderPhone: "",
   };
 }
 
@@ -121,6 +141,16 @@ type SettingsRow = {
   showLessonsHome: boolean;
   homeLessonsTitle: string;
   homeLessonsIntro: string;
+  booksTitle: string;
+  booksIntro: string;
+  booksSeoTitle: string;
+  booksSeoDescription: string;
+  booksVisible: boolean;
+  showBooksHome: boolean;
+  homeBooksTitle: string;
+  homeBooksIntro: string;
+  homeBooksMediaId: string | null;
+  booksOrderPhone: string;
 };
 
 export function mapSettings(row: SettingsRow): Settings {

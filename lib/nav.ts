@@ -1,4 +1,4 @@
-export const NAV_KEYS = ["home", "about", "horaah", "refuah", "din", "lessons", "articles", "sheelot", "contact"] as const;
+export const NAV_KEYS = ["home", "about", "horaah", "refuah", "din", "lessons", "books", "articles", "sheelot", "contact"] as const;
 
 export type NavKey = (typeof NAV_KEYS)[number];
 
@@ -11,6 +11,7 @@ export const defaultNav = (): NavFlags => ({
   refuah: true,
   din: true,
   lessons: true,
+  books: true,
   articles: true,
   sheelot: true,
   contact: true,
@@ -39,6 +40,7 @@ export const PUBLIC_NAV: PublicNavItem[] = [
   { href: "/הלכה-ורפואה", label: "הלכה ורפואה", key: "refuah" },
   { href: "/בית-הדין", label: "בית הדין", key: "din" },
   { href: "/שיעורי-תורה", label: "שיעורי תורה", key: "lessons" },
+  { href: "/ספרי-הרב", label: "ספרי הרב", key: "books" },
   { href: "/מאמרים", label: "מאמרים", key: "articles" },
   { href: "/שאלות-ותשובות", label: "שאלות ותשובות", key: "sheelot" },
   { href: "/צור-קשר", label: "צור קשר", key: "contact" },
@@ -52,6 +54,7 @@ export function sectionKeyForPath(path: string): NavKey | null {
   if (path === "אודות") return "about";
   if (path === "צור-קשר") return "contact";
   if (path === "שיעורי-תורה" || path.startsWith("שיעורי-תורה/")) return "lessons";
+  if (path === "ספרי-הרב") return "books";
   if (path === "מאמרים" || path.startsWith("מאמרים/")) return "articles";
   if (path === "שאלות-ותשובות" || path.startsWith("שאלות-ותשובות/")) return "sheelot";
   if (path === "בית-ההוראה" || path.startsWith("בית-ההוראה/")) return "horaah";
@@ -66,6 +69,7 @@ export const ADMIN_NAV = [
   { href: "/admin/pages", label: "תחומי פעילות" },
   { href: "/admin/about", label: "אודות הרב" },
   { href: "/admin/lessons", label: "שיעורי תורה" },
+  { href: "/admin/books", label: "ספרי הרב" },
   { href: "/admin/articles", label: "מאמרים" },
   { href: "/admin/questions", label: "שאלות ותשובות" },
   { href: "/admin/inquiries", label: "פניות" },

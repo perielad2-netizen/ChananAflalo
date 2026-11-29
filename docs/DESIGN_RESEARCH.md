@@ -69,3 +69,10 @@
 - [Adobe Express](https://mobbin.com/screens/04d727d2-df72-4644-8ea3-6cb3cf96d160) — תצוגה גדולה ומדריך עם תמונות ממוזערות. אומצה רשימת השיעורים לצד הנגן.
 - [Optimal Workshop](https://mobbin.com/screens/5751af02-f5df-41ed-8daf-38f174e89bb9) — כפתור הפעלה בהיר על התמונה. זה כפתור ההפעלה לפני הטעינה.
 - [Skillshare](https://mobbin.com/screens/52829564-28a1-4993-b1d0-eb3789df16c8) ו־[Magnific](https://mobbin.com/screens/dc3ba845-27ec-4218-a999-90b79c841999) נדחו בגלל נגן כהה. [Canva](https://mobbin.com/screens/d85366a6-602e-42ca-a84e-98a9ab23b9d8) נדחה כי הוא שולח את הצופה אל YouTube.
+
+## ספרי הרב
+
+- [Literal](https://mobbin.com/screens/e3239812-4da8-44a2-b61c-f2f1285ed3c7) — כריכה לצד תיאור וכפתור אחד. זה מבנה כרטיס הספר. דירוגים, ISBN וכפתור קנייה נדחו.
+- [mymind](https://mobbin.com/screens/85d37c49-37f3-463e-b0eb-3b892508d3fd) — ספר גדול על רקע רגוע. אומץ המרווח והכריכה, לא התגיות.
+- [The New York Times](https://mobbin.com/screens/b7b695c1-8bc7-46a5-a96b-6fe0f383266d) — כותרת ספרים שקטה. אומצה הטיפוגרפיה, לא ההרשמה.
+- [Amazon](https://mobbin.com/screens/ccd76ebd-2705-4427-8f6d-ce21c78ec1a0), [Julienne](https://mobbin.com/screens/c5c37f34-b6fc-47dd-82ea-e58223bcd341) ו־[Walmart](https://mobbin.com/screens/a7d462c7-20dc-45e7-b844-92ccb4dae055) נדחו כי הם חנות: מחירים צפופים, עגלה ומבצעים.

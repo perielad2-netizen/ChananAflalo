@@ -7,6 +7,7 @@ import ContactPage, { generateMetadata as contactMetadata } from "@/components/s
 import { ContentView } from "@/components/site/content-view";
 import QuestionPage, { generateMetadata as questionMetadata } from "@/components/site/pages/question";
 import QuestionsPage, { metadata as questionsMetadata } from "@/components/site/pages/questions";
+import BooksPage, { booksMetadata } from "@/components/site/pages/books";
 import LessonsLibraryPage, { lessonsMetadata } from "@/components/site/pages/lessons";
 import LessonSeriesPage, { lessonSeriesMetadata } from "@/components/site/pages/lesson-series";
 import { getCurrentAdmin } from "@/lib/auth";
@@ -48,6 +49,7 @@ export async function generateMetadata({
     return articleSlug ? articleMetadata({ params: Promise.resolve({ slug: articleSlug }) }) : { title: "מאמר", robots: { index: false, follow: false } };
   }
   if (path === "שיעורי-תורה") return lessonsMetadata();
+  if (path === "ספרי-הרב") return booksMetadata();
   if (path.startsWith("שיעורי-תורה/")) {
     const rest = path.slice("שיעורי-תורה/".length).split("/");
     if (rest.length > 2 || !rest[0]) return { title: "השיעור אינו זמין", robots: { index: false, follow: false } };
@@ -88,6 +90,7 @@ export default async function DynamicPage({
     return <ArticlePage params={Promise.resolve({ slug })} />;
   }
   if (path === "שיעורי-תורה") return <LessonsLibraryPage searchParams={Promise.resolve({ q: one(query.q), category: one(query.category), page: one(query.page) })} />;
+  if (path === "ספרי-הרב") return <BooksPage />;
   if (path.startsWith("שיעורי-תורה/")) {
     const rest = path.slice("שיעורי-תורה/".length).split("/");
     if (rest.length > 2 || !rest[0]) notFound();
