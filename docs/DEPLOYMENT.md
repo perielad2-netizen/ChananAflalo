@@ -53,11 +53,11 @@ set -a && . ./.env && set +a
 
 שחזור מסד נעשה עם `pg_restore` אל מסד `chanan_aflalo` בלבד.
 
-## שלב 2 — לא לפרוס לפני אישור
+## שלב 2
 
-מיגרציה `20261129183000_lesson_series` מוסיפה את `LessonSeries`, את `Lesson` ועמודות הגדרה לעמוד השיעורים. היא לא הוחלה על `chanan_aflalo`. האימות רץ על מסד זמני `chanan_aflalo_test`, והמסד הזה הוסר בסוף האימות.
+מיגרציה `20261129183000_lesson_series` הוחלה על `chanan_aflalo` ב־29 בנובמבר 2026 אחרי הגיבוי `db-20261129T114130Z.dump`. המסד הזמני `chanan_aflalo_test` הוסר. השירות הופעל מחדש על `127.0.0.1:28471`.
 
-לפני הפעלה בייצור:
+לפני עדכון הבא:
 
 1. לגבות עם `./deploy/backup.sh`.
 2. להחיל רק את `npx prisma migrate deploy` על `chanan_aflalo`.
