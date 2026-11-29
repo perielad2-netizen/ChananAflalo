@@ -12,6 +12,11 @@ export type InquiryInput = {
   consent: true;
 };
 
+export function isEmail(value: string) {
+  const trimmed = value.trim();
+  return trimmed.length >= 6 && trimmed.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
+}
+
 export function isContact(value: string) {
   const trimmed = value.trim();
   if (trimmed.length < 6 || trimmed.length > 120) return false;
@@ -26,18 +31,15 @@ export function parseInquiry(input: Record<string, string>) {
   const contact = (input.contact ?? "").trim();
   const topic = (input.topic ?? "").trim();
   const message = (input.message ?? "").trim();
-  const preferredMethod = input.preferredMethod ?? "";
   const company = (input.company ?? "").trim();
 
   if (company) errors.form = "השליחה לא הושלמה.";
   if (name.length < 2) errors.name = "יש להזין שם.";
   else if (name.length > 80) errors.name = "השם ארוך מדי.";
-  if (!isContact(contact)) errors.contact = "יש להזין מספר טלפון או כתובת דוא״ל תקינים.";
+  if (!isEmail(contact)) errors.contact = "יש להזין כתובת דוא״ל תקינה.";
   if (topic.length > 80) errors.topic = "התחום ארוך מדי.";
-  if (message.length > 4000) errors.message = "ההודעה ארוכה מדי.";
-  if (preferredMethod !== "PHONE" && preferredMethod !== "EMAIL" && preferredMethod !== "EITHER") {
-    errors.preferredMethod = "יש לבחור אופן יצירת קשר.";
-  }
+  if (message.length < 2) errors.message = "יש לכתוב את ההודעה.";
+  else if (message.length > 4000) errors.message = "ההודעה ארוכה מדי.";
   if (input.consent !== "yes") errors.consent = "יש לאשר את מדיניות הפרטיות.";
 
   if (Object.keys(errors).length > 0) return { ok: false as const, errors };
@@ -48,7 +50,7 @@ export function parseInquiry(input: Record<string, string>) {
       contact,
       topic,
       message,
-      preferredMethod: preferredMethod as ContactMethod,
+      preferredMethod: "EMAIL" as const,
       consent: true as const,
     },
   };

@@ -16,10 +16,10 @@ function mailbox(value: string) {
   return /^[^\s@<>"]+@[^\s@<>"]+$/.test(value);
 }
 
-export function inquiryNotice() {
+export function inquiryNotice(input: { name: string; email: string; message: string }) {
   return {
     subject: "פנייה חדשה באתר",
-    text: "התקבלה פנייה חדשה באתר. הפרטים נמצאים בניהול ואינם כלולים בהודעה זו.",
+    text: `${input.message}\n\nשם: ${input.name}\nדוא״ל: ${input.email}`,
   };
 }
 
@@ -34,11 +34,11 @@ export function readSmtpConfig(env: Record<string, string | undefined> = process
   return { host, port, user, pass, from };
 }
 
-export async function deliverInquiry(toAddress: string) {
+export async function deliverInquiry(toAddress: string, input: { name: string; email: string; message: string }) {
   const config = readSmtpConfig();
   const to = toAddress.trim();
   if (!config || !mailbox(to)) return "skipped";
-  const notice = inquiryNotice();
+  const notice = inquiryNotice(input);
   try {
     await sendSmtp(config, { to, subject: notice.subject, text: notice.text });
     logEvent("inquiry_mail_sent");

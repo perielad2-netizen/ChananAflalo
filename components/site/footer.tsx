@@ -43,8 +43,8 @@ export function Footer({ settings, items, channels }: { settings: Settings; item
           <div>
             <h2 className="font-serif text-lg text-ivory">יצירת קשר</h2>
             <ul className="mt-3 space-y-2">
-              {channels.phone ? <li><a href={`tel:${channels.phone}`}>טלפון {channels.phone}</a></li> : null}
-              {channels.email ? <li><a href={`mailto:${channels.email}`}>{channels.email}</a></li> : null}
+              {channels.phone ? <li><a className="text-base font-semibold text-ivory" href={`tel:${channels.phone}`}>טלפון {channels.phone}</a></li> : null}
+              {channels.email ? <li><a className="text-base font-semibold text-ivory" href={`mailto:${channels.email}`}>{channels.email}</a></li> : null}
               {whatsapp ? <li><a href={whatsapp}>וואטסאפ</a></li> : null}
               {channels.address ? <li>{channels.address}</li> : null}
               {!channels.phone && !channels.email && !whatsapp && !channels.address ? <li>פרטי ההתקשרות יפורסמו לאחר אישורם.</li> : null}

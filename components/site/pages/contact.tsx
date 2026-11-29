@@ -25,11 +25,11 @@ export default async function ContactPage() {
         <p className="mt-5 text-lg leading-8">{settings.inquiryIntro}</p>
         <p className="mt-4 leading-8">את ההודעה כותבים בטופס ולוחצים על שליחה. אין צורך לפתוח תוכנת דוא״ל.</p>
         <p className="mt-4 text-sm leading-7 text-muted">{settings.footerNote}</p>
-        <ul className="mt-8 space-y-3 text-sm leading-7">
-          {channels.phone ? <li>טלפון: <a href={`tel:${channels.phone}`}>{channels.phone}</a></li> : null}
-          {channels.email ? <li>דוא״ל: <a href={`mailto:${channels.email}`}>{channels.email}</a></li> : null}
-          {channels.address ? <li>{channels.address}</li> : null}
-          {!channels.phone && !channels.email && !whatsapp ? <li>ערוצי הטלפון, הדוא״ל והוואטסאפ יופעלו רק לאחר שיוזנו פרטים מאושרים.</li> : null}
+        <ul className="mt-8 space-y-5">
+          {channels.phone ? <li><p className="text-sm text-navy">טלפון</p><a className="text-3xl font-semibold text-navy" href={`tel:${channels.phone}`}>{channels.phone}</a></li> : null}
+          {channels.email ? <li><p className="text-sm text-navy">דוא״ל</p><a className="break-all text-2xl font-semibold text-navy" href={`mailto:${channels.email}`}>{channels.email}</a></li> : null}
+          {channels.address ? <li className="text-sm leading-7">{channels.address}</li> : null}
+          {!channels.phone && !channels.email && !whatsapp ? <li className="text-sm">ערוצי הטלפון, הדוא״ל והוואטסאפ יופעלו רק לאחר שיוזנו פרטים מאושרים.</li> : null}
         </ul>
         {whatsapp ? <div className="mt-6"><WhatsAppButton href={whatsapp} /></div> : null}
       </div>

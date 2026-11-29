@@ -23,7 +23,6 @@ export async function submitInquiry(_previous: InquiryState, formData: FormData)
     contact: String(formData.get("contact") ?? ""),
     topic: String(formData.get("topic") ?? ""),
     message: String(formData.get("message") ?? ""),
-    preferredMethod: String(formData.get("preferredMethod") ?? ""),
     consent: formData.get("consent") === "yes" ? "yes" : "",
     company: String(formData.get("company") ?? ""),
   };
@@ -56,7 +55,11 @@ export async function submitInquiry(_previous: InquiryState, formData: FormData)
         contactHash,
       },
     });
-    await deliverInquiry(settings.email);
+    await deliverInquiry(settings.email, {
+      name: parsed.data.name,
+      email: parsed.data.contact,
+      message: parsed.data.message,
+    });
   } catch {
     logEvent("inquiry_failed");
     return { ok: false, message: "השמירה לא הושלמה. נסו שוב בעוד זמן קצר.", errors: {} };

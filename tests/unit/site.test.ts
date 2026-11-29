@@ -7,27 +7,23 @@ import { DEFAULT_WHATSAPP_MESSAGE, whatsappHref, whatsappNumber } from "@/lib/se
 import { isContact, parseInquiry } from "@/lib/validation";
 
 describe("inquiry validation", () => {
-  it("accepts a phone callback without a sensitive description", () => {
+  it("accepts an email message and rejects a phone number", () => {
     const result = parseInquiry({
       name: "דנה לוי",
-      contact: "050-1234567",
+      contact: "dana@example.com",
       topic: "נושא אישי – אבקש לפרט בשיחה",
-      preferredMethod: "PHONE",
+      message: "שלום, אשמח למידע.",
       consent: "yes",
       company: "",
     });
     expect(result.ok).toBe(true);
     if (result.ok) {
-      expect(result.data).toEqual({
-        name: "דנה לוי",
-        contact: "050-1234567",
-        topic: "נושא אישי – אבקש לפרט בשיחה",
-        message: "",
-        preferredMethod: "PHONE",
-        consent: true,
-      });
-      expect("details" in result.data).toBe(false);
+      expect(result.data.contact).toBe("dana@example.com");
+      expect(result.data.message).toBe("שלום, אשמח למידע.");
+      expect(result.data.preferredMethod).toBe("EMAIL");
     }
+    const phone = parseInquiry({ name: "דנה לוי", contact: "050-1234567", message: "שלום", consent: "yes", company: "" });
+    expect(phone.ok).toBe(false);
   });
 
   it("rejects a missing consent and an invalid contact", () => {
@@ -49,17 +45,18 @@ describe("inquiry validation", () => {
     const ok = parseInquiry({ name: "דנה לוי", contact: "dana@example.com", message: "שלום, אבקש לחזור אליי.", preferredMethod: "EMAIL", consent: "yes", company: "" });
     expect(ok.ok).toBe(true);
     if (ok.ok) expect(ok.data.message).toBe("שלום, אבקש לחזור אליי.");
-    const tooLong = parseInquiry({ name: "דנה לוי", contact: "050-1234567", message: "א".repeat(4001), preferredMethod: "PHONE", consent: "yes", company: "" });
+    const tooLong = parseInquiry({ name: "דנה לוי", contact: "dana@example.com", message: "א".repeat(4001), consent: "yes", company: "" });
+    const empty = parseInquiry({ name: "דנה לוי", contact: "dana@example.com", message: "", consent: "yes", company: "" });
+    expect(empty.ok).toBe(false);
     expect(tooLong.ok).toBe(false);
     if (!tooLong.ok) expect(tooLong.errors.message).toBeTruthy();
   });
 
-  it("sends a notice without the inquiry details", () => {
-    const letter = inquiryNotice();
+  it("emails the message typed on the site", () => {
+    const letter = inquiryNotice({ name: "דנה לוי", email: "dana@example.com", message: "שלום מהאתר" });
     expect(letter.subject).toBe("פנייה חדשה באתר");
-    expect(letter.text).toContain("אינם כלולים");
-    expect(letter.text).not.toContain("דנה");
-    expect(letter.text).not.toContain("050");
+    expect(letter.text.startsWith("שלום מהאתר")).toBe(true);
+    expect(letter.text).toContain("dana@example.com");
     expect(readSmtpConfig({})).toBeNull();
     expect(readSmtpConfig({
       SMTP_HOST: "smtp.gmail.com",

@@ -189,9 +189,9 @@ export default async function HomePage() {
             <p className="mt-4 leading-8">את ההודעה כותבים בטופס ולוחצים על שליחה. אין צורך לפתוח תוכנת דוא״ל.</p>
             <p className="mt-4 text-sm leading-7 text-muted">{settings.footerNote}</p>
             {channels.phone || channels.email ? (
-              <ul className="mt-6 space-y-2 text-sm">
-                {channels.phone ? <li>טלפון: <a href={`tel:${channels.phone}`}>{channels.phone}</a></li> : null}
-                {channels.email ? <li>דוא״ל: <a href={`mailto:${channels.email}`}>{channels.email}</a></li> : null}
+              <ul className="mt-6 space-y-4">
+                {channels.phone ? <li><p className="text-sm text-navy">טלפון</p><a className="text-3xl font-semibold text-navy" href={`tel:${channels.phone}`}>{channels.phone}</a></li> : null}
+                {channels.email ? <li><p className="text-sm text-navy">דוא״ל</p><a className="break-all text-2xl font-semibold text-navy" href={`mailto:${channels.email}`}>{channels.email}</a></li> : null}
               </ul>
             ) : (
               <p className="mt-6 text-sm text-muted">מספר הטלפון וכתובת הדוא״ל יוצגו כאן לאחר שיוזנו ויופעלו בהגדרות.</p>

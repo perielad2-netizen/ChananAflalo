@@ -40,6 +40,14 @@ export default async function BooksPage() {
       </nav>
       <h1 className="mt-4 font-serif text-4xl text-navy sm:text-5xl">{settings.booksTitle}</h1>
       {settings.booksIntro ? <p className="mt-4 max-w-2xl text-lg leading-8">{settings.booksIntro}</p> : null}
+      {settings.phone.trim() || settings.booksOrderPhone.trim() ? (
+        <p className="mt-8 text-lg text-navy">
+          לרכישת ספרים צרו קשר בטלפון
+          <a className="mt-2 block text-3xl font-semibold" href={`tel:${(settings.phone.trim() || settings.booksOrderPhone.trim())}`}>
+            {settings.phone.trim() || settings.booksOrderPhone.trim()}
+          </a>
+        </p>
+      ) : null}
       {books.length === 0 ? <p className="mt-12 border border-line bg-paper px-6 py-8 leading-8">הספרים יופיעו כאן לאחר פרסומם.</p> : null}
       <ul className="mt-10 grid gap-6 md:grid-cols-2">
         {books.map((book) => {

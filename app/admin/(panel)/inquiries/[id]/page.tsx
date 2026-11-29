@@ -4,7 +4,7 @@ import { deleteInquiry, updateInquiry } from "@/app/actions/admin";
 import { AdminForm } from "@/components/admin/form";
 import { AreaField } from "@/components/admin/fields";
 import { db } from "@/lib/db";
-import { formatDateTime, INQUIRY_STATUS_LABELS, METHOD_LABELS } from "@/lib/format";
+import { formatDateTime, INQUIRY_STATUS_LABELS } from "@/lib/format";
 
 export default async function InquiryPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -18,7 +18,6 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
       <dl className="mt-6 space-y-3 border border-line bg-white p-5 text-sm leading-7">
         <div><dt className="text-muted">פרטי קשר</dt><dd>{inquiry.contact}</dd></div>
         <div><dt className="text-muted">תחום</dt><dd>{inquiry.topic || "לא צוין"}</dd></div>
-        <div><dt className="text-muted">אופן קשר</dt><dd>{METHOD_LABELS[inquiry.preferredMethod]}</dd></div>
         <div><dt className="text-muted">ההודעה</dt><dd className="whitespace-pre-wrap break-words">{inquiry.message || "לא נכתבה הודעה."}</dd></div>
       </dl>
       <div className="mt-6">
