@@ -1,0 +1,6 @@
+---
+description: Safe deployment beside existing VPS applications
+alwaysApply: true
+---
+
+Inspect listening ports and running services before any server change. Do not stop, restart, or reconfigure unrelated applications, databases, Nginx sites, or firewall rules. Use `/opt/chanan-aflalo`, the `chanan` user, the `chanan_aflalo` database, and `127.0.0.1:28471`. Bind behind the loopback interface until a domain and TLS exist. Validate Nginx before any reload, and do not reload it while no virtual host is being added.

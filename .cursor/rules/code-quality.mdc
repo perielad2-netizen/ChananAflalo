@@ -1,0 +1,6 @@
+---
+description: Code quality for the Chanan Aflalo site
+alwaysApply: true
+---
+
+Use strict TypeScript. Keep server and data access separate from presentation. Validate input on the server. Run lint, typecheck, unit tests, and the production build before considering a change complete. Do not add a service, database, or dependency without a concrete need in this phase.

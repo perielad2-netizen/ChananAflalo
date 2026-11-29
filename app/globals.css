@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #14263d;
+  --color-gold: #b89b60;
+  --color-gold-deep: #6e5730;
+  --color-ivory: #f8f5ee;
+  --color-paper: #fffcf7;
+  --color-ink: #1c1915;
+  --color-muted: #5c564c;
+  --color-line: #e3d9c8;
+  --color-teal: #426c65;
+  --color-teal-soft: #e6f0ee;
+  --color-danger: #7d2e2e;
+  --font-sans: var(--font-heebo), "Heebo", "Arial Hebrew", sans-serif;
+  --font-serif: var(--font-frank), "Frank Ruhl Libre", "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-heebo), "Heebo", sans-serif;
+}
+
+::placeholder {
+  color: #5c564c;
+  opacity: 1;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2314263D' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0.25rem center;
+  background-size: 0.7rem;
+  padding-inline-end: 1.5rem;
+}
+
+.font-serif {
+  font-family: var(--font-frank), "Frank Ruhl Libre", serif;
+}
+
+:focus-visible {
+  outline: 2px solid #14263d;
+  outline-offset: 3px;
+}
+
+.focus-gold:focus-visible {
+  outline-color: #d4bc84;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  z-index: 80;
+  background: #14263d;
+  color: #f8f5ee;
+  padding: 0.75rem 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.prose-site {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.prose-site > * + * {
+  margin-top: 1rem;
+}
+
+.prose-site h2,
+.prose-site h3 {
+  font-family: var(--font-frank), "Frank Ruhl Libre", serif;
+  color: var(--color-navy);
+  line-height: 1.35;
+}
+
+.prose-site h2 {
+  font-size: 1.75rem;
+  margin-top: 2.25rem;
+}
+
+.prose-site h3 {
+  font-size: 1.35rem;
+  margin-top: 1.75rem;
+}
+
+.prose-site ul,
+.prose-site ol {
+  padding-inline-start: 1.25rem;
+}
+
+.prose-site ul {
+  list-style: disc;
+}
+
+.prose-site ol {
+  list-style: decimal;
+}
+
+.prose-site a {
+  color: var(--color-teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-site blockquote {
+  border-inline-start: 2px solid var(--color-gold);
+  padding-inline-start: 1rem;
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

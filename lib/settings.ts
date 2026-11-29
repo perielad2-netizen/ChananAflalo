@@ -1,0 +1,119 @@
+import type { Prisma } from "@prisma/client";
+import { db } from "@/lib/db";
+import { defaultNav, readNav, readTopics, type NavFlags } from "@/lib/nav";
+
+export type Settings = {
+  siteName: string;
+  subtitle: string;
+  tagline: string;
+  phone: string;
+  email: string;
+  whatsapp: string;
+  address: string;
+  showPhone: boolean;
+  showEmail: boolean;
+  showWhatsapp: boolean;
+  heroTitle: string;
+  heroBody: string;
+  aboutTitle: string;
+  aboutExcerpt: string;
+  inquiryTitle: string;
+  inquiryIntro: string;
+  footerNote: string;
+  seoTitle: string;
+  seoDescription: string;
+  allowIndexing: boolean;
+  nav: NavFlags;
+  inquiryTopics: string[];
+  retentionDays: number;
+  portraitMediaId: string | null;
+};
+
+export function defaultSettings(): Settings {
+  return {
+    siteName: "הרב חנן אפללו",
+    subtitle: "בית הוראה ובית דין",
+    tagline: "הלכה, רפואה ומשפט – מתוך אחריות, רגישות ומסורת",
+    phone: "",
+    email: "",
+    whatsapp: "",
+    address: "",
+    showPhone: false,
+    showEmail: false,
+    showWhatsapp: false,
+    heroTitle: "בית הוראה ובית דין – הרב חנן אפללו",
+    heroBody:
+      "בית ההוראה עוסק במגוון תחומי ההלכה, תוך התמקדות מיוחדת בסוגיות המשלבות בין עולם ההלכה לעולם הרפואה, טהרת המשפחה וחיי האישות. לצד פעילות בית ההוראה, בית הדין עוסק בענייני ממונות ואבן העזר.\n\nמתוך מחויבות להלכה ולמסורת ישראל, אנו מבקשים להעניק מענה הלכתי מתוך רגישות, אחריות והבנה של המציאות האישית והמשפחתית.",
+    aboutTitle: "אודות הרב חנן אפללו",
+    aboutExcerpt:
+      "הרב חנן אפללו עוסק בבירור שאלות הלכתיות במגוון תחומי החיים, בדגש על סוגיות הלכתיות הנוגעות לרפואה, טהרת המשפחה, חיי אישות ודיני ממונות ואבן העזר.",
+    inquiryTitle: "יש לכם שאלה הלכתית?",
+    inquiryIntro:
+      "ניתן לפנות לבית ההוראה לבירור בנושאים השונים. בפניות הנוגעות לנושאים אישיים ורגישים, מומלץ למסור בשלב הראשון רק את הפרטים הדרושים ליצירת קשר.",
+    footerNote: "המענה ניתן לפי סדר הפניות ובתיאום. אין באתר הבטחה למענה מיידי.",
+    seoTitle: "הרב חנן אפללו – בית הוראה ובית דין",
+    seoDescription:
+      "בית הוראה ובית דין בראשות הרב חנן אפללו. בירור הלכתי בתחומי החיים, בדגש על הלכה ורפואה, טהרת המשפחה, חיי אישות, דיני ממונות ואבן העזר.",
+    allowIndexing: false,
+    nav: defaultNav(),
+    inquiryTopics: readTopics(undefined),
+    retentionDays: 365,
+    portraitMediaId: null,
+  };
+}
+
+type SettingsRow = {
+  siteName: string;
+  subtitle: string;
+  tagline: string;
+  phone: string;
+  email: string;
+  whatsapp: string;
+  address: string;
+  showPhone: boolean;
+  showEmail: boolean;
+  showWhatsapp: boolean;
+  heroTitle: string;
+  heroBody: string;
+  aboutTitle: string;
+  aboutExcerpt: string;
+  inquiryTitle: string;
+  inquiryIntro: string;
+  footerNote: string;
+  seoTitle: string;
+  seoDescription: string;
+  allowIndexing: boolean;
+  nav: Prisma.JsonValue;
+  inquiryTopics: Prisma.JsonValue;
+  retentionDays: number;
+  portraitMediaId: string | null;
+};
+
+export function mapSettings(row: SettingsRow): Settings {
+  return {
+    ...row,
+    nav: readNav(row.nav),
+    inquiryTopics: readTopics(row.inquiryTopics),
+  };
+}
+
+export async function getSettings() {
+  const row = await db.siteSettings.findUnique({ where: { id: 1 } });
+  return row ? mapSettings(row) : defaultSettings();
+}
+
+export function visibleChannels(settings: Settings) {
+  return {
+    phone: settings.showPhone && settings.phone.trim() ? settings.phone.trim() : "",
+    email: settings.showEmail && settings.email.trim() ? settings.email.trim() : "",
+    whatsapp: settings.showWhatsapp && settings.whatsapp.trim() ? settings.whatsapp.trim() : "",
+    address: settings.address.trim(),
+  };
+}
+
+export function whatsappHref(value: string) {
+  const digits = value.replace(/\D/g, "");
+  if (digits.length < 9) return "";
+  const international = digits.startsWith("0") ? `972${digits.slice(1)}` : digits;
+  return `https://wa.me/${international}`;
+}

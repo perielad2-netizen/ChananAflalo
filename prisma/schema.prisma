@@ -1,0 +1,196 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum InquiryStatus {
+  NEW
+  IN_PROGRESS
+  CLOSED
+}
+
+enum ContactMethod {
+  PHONE
+  EMAIL
+  EITHER
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  sessions     Session[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  keyHash   String
+  createdAt DateTime @default(now())
+
+  @@index([keyHash, createdAt])
+}
+
+model SiteSettings {
+  id              Int      @id @default(1)
+  siteName        String
+  subtitle        String
+  tagline         String
+  phone           String   @default("")
+  email           String   @default("")
+  whatsapp        String   @default("")
+  address         String   @default("")
+  showPhone       Boolean  @default(false)
+  showEmail       Boolean  @default(false)
+  showWhatsapp    Boolean  @default(false)
+  heroTitle       String
+  heroBody        String
+  aboutTitle      String
+  aboutExcerpt    String
+  inquiryTitle    String
+  inquiryIntro    String
+  footerNote      String
+  seoTitle        String
+  seoDescription  String
+  allowIndexing   Boolean  @default(false)
+  nav             Json
+  inquiryTopics   Json
+  retentionDays   Int      @default(365)
+  portraitMediaId String?
+  updatedAt       DateTime @updatedAt
+}
+
+model Page {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  title          String
+  kicker         String   @default("")
+  summary        String   @default("")
+  body           String
+  section        String
+  parentSlug     String   @default("")
+  sortOrder      Int      @default(0)
+  published      Boolean  @default(true)
+  reviewPending  Boolean  @default(false)
+  seoTitle       String   @default("")
+  seoDescription String   @default("")
+  disclaimer     String   @default("")
+  topics         Json
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([section, sortOrder])
+  @@index([parentSlug])
+}
+
+model Category {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  description String     @default("")
+  kind        String
+  sortOrder   Int        @default(0)
+  articles    Article[]
+  questions   Question[]
+}
+
+model Article {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  excerpt        String        @default("")
+  body           String        @default("")
+  status         ContentStatus @default(DRAFT)
+  categoryId     String?
+  category       Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags           String[]
+  coverMediaId   String?
+  videoUrl       String        @default("")
+  documentName   String        @default("")
+  documentPath   String        @default("")
+  seoTitle       String        @default("")
+  seoDescription String        @default("")
+  publishedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+model Question {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  answer         String        @default("")
+  status         ContentStatus @default(DRAFT)
+  categoryId     String?
+  category       Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  seoTitle       String        @default("")
+  seoDescription String        @default("")
+  publishedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+model Inquiry {
+  id              String        @id @default(cuid())
+  name            String
+  contact         String
+  topic           String        @default("")
+  preferredMethod ContactMethod
+  consent         Boolean
+  status          InquiryStatus @default(NEW)
+  internalNote    String        @default("")
+  ipHash          String        @default("")
+  contactHash     String        @default("")
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([ipHash, createdAt])
+  @@index([contactHash, createdAt])
+}
+
+model Media {
+  id           String   @id @default(cuid())
+  storedName   String   @unique
+  originalName String
+  alt          String   @default("")
+  mime         String
+  size         Int
+  createdAt    DateTime @default(now())
+}
+
+model ProfileSection {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  title     String
+  body      String   @default("")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

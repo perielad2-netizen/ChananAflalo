@@ -1,0 +1,6 @@
+---
+description: Hebrew language and RTL layout requirements
+alwaysApply: true
+---
+
+The public site and the administration interface are Hebrew. Set `lang="he"` and `dir="rtl"`. Use CSS logical properties. Keep mixed Hebrew, numbers, and Latin identifiers readable. Do not add English interface labels. Write natural Hebrew and do not invent rabbinic wording.

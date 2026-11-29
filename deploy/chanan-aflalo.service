@@ -1,0 +1,20 @@
+[Unit]
+Description=Chanan Aflalo website
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=chanan
+Group=chanan
+WorkingDirectory=/opt/chanan-aflalo
+Environment=NODE_ENV=production
+Environment=HOME=/opt/chanan-aflalo
+EnvironmentFile=/opt/chanan-aflalo/.env
+ExecStart=/usr/bin/npm run start -- -H 127.0.0.1 -p 28471
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

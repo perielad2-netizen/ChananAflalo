@@ -1,0 +1,6 @@
+---
+description: Keep project documentation current
+alwaysApply: true
+---
+
+Every implementation or maintenance task updates `docs/PROJECT_STATUS.md` in the same run. Record the phase, what works, verification, the commit, deployment state, port, migration, blockers, owner decisions, and the next action. Keep the other documents aligned with the code that actually shipped.

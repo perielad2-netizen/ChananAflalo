@@ -1,0 +1,6 @@
+---
+description: Mobbin-first design workflow
+alwaysApply: true
+---
+
+Before a visual change, review the Mobbin references in `docs/DESIGN_RESEARCH.md` and use the Mobbin tools when they are available. Record new references that were actually retrieved. Do not claim a reference that was not opened. Keep the visual language institutional, calm, and free of generic product-marketing styling.

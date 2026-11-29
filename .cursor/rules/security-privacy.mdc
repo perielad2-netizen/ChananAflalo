@@ -1,0 +1,6 @@
+---
+description: Security and privacy for sensitive inquiries
+alwaysApply: true
+---
+
+Collect only the contact details needed for a callback. Never turn a personal inquiry into a public question automatically. Do not log raw contact details, addresses, or session tokens. Keep administration routes authenticated. Do not send inquiry topics through email, analytics, or WhatsApp. Do not commit secrets, inquiries, or backups.
