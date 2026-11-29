@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { parseDuration } from "@/lib/format";
-import { isLessonPublic, publicLessonCount } from "@/lib/lesson-rules";
+import { LESSON_SPEAKER, isLessonPublic, publicLessonCount, seriesSearchText } from "@/lib/lesson-rules";
 import { duplicateIds, parseYoutubeUrl, youtubeEmbedUrl, youtubeThumbnailUrl, youtubeWatchUrl } from "@/lib/youtube";
+
+describe("lesson series defaults", () => {
+  it("keeps the speaker fixed and builds search text from the title and description", () => {
+    expect(LESSON_SPEAKER).toBe("הרב חנן אפללו");
+    expect(seriesSearchText("הלכה ורפואה", "סדרת בדיקה")).toEqual({
+      seoTitle: "הלכה ורפואה",
+      seoDescription: "סדרת בדיקה",
+    });
+  });
+});
 
 describe("youtube urls", () => {
   const id = "abcdefghijk";

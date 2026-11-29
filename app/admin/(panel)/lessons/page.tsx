@@ -19,12 +19,13 @@ export default async function LessonsAdminPage({ searchParams }: { searchParams:
   return (
     <main>
       <LessonsNav />
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-4xl text-navy">שיעורי תורה</h1>
-          <p className="mt-3 max-w-2xl leading-8 text-muted">יוצרים סדרה, מוסיפים אליה סרטונים, ומפרסמים רק את מה שמוכן. טיוטה אינה מופיעה באתר.</p>
-        </div>
-        <Link href="/admin/lessons/new" className="inline-flex h-12 items-center bg-navy px-5 text-ivory">יצירת סדרת שיעורים</Link>
+      <div>
+        <Link href="/admin/lessons/new" className="inline-flex h-12 w-full items-center justify-center gap-2 bg-navy px-5 text-ivory shadow-sm sm:w-auto sm:justify-start">
+          <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+          יצירת סדרת שיעורים
+        </Link>
+        <h1 className="mt-6 font-serif text-4xl text-navy">שיעורי תורה</h1>
+        <p className="mt-3 max-w-2xl leading-8 text-muted">יוצרים סדרה, מוסיפים אליה סרטונים, ומפרסמים רק את מה שמוכן. טיוטה אינה מופיעה באתר.</p>
       </div>
       {query.deleted ? <p role="status" className="mt-6 border border-teal/30 bg-teal-soft px-4 py-3 text-sm">הסדרה נמחקה.</p> : null}
       <form className="mt-6 flex flex-wrap gap-3" action="/admin/lessons">

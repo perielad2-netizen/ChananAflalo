@@ -222,10 +222,11 @@ export function LessonManager({ seriesId, lessons, existingIds }: { seriesId: st
 
   return (
     <section className="mt-12">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-serif text-3xl text-navy">שיעורי הסדרה</h2>
-        <button type="button" className="h-11 border border-navy px-4 shadow-sm" onClick={() => dialogRef.current?.showModal()}>הוספת מספר סרטונים</button>
-      </div>
+      <h2 className="font-serif text-3xl text-navy">שיעורי הסדרה</h2>
+      <button type="button" className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 bg-navy px-5 text-ivory shadow-sm sm:w-auto sm:justify-start" onClick={() => dialogRef.current?.showModal()}>
+        <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+        הוספת מספר סרטונים
+      </button>
       {notice?.message ? <p role={notice.ok ? "status" : "alert"} className="mt-4 text-sm">{notice.message}</p> : null}
       <div className="mt-6 space-y-4">
         {items.length === 0 ? <p className="border border-line bg-paper px-5 py-6 leading-8">עדיין אין שיעורים בסדרה. אפשר להוסיף סרטון אחד או כמה קישורים יחד.</p> : null}

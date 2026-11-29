@@ -6,6 +6,7 @@ import { CoverImage } from "@/components/site/cover-image";
 import { SeriesCard, seriesCover, seriesDuration } from "@/components/site/series-card";
 import { getCurrentAdmin } from "@/lib/auth";
 import { formatDate, formatDuration } from "@/lib/format";
+import { LESSON_SPEAKER } from "@/lib/lesson-rules";
 import { getSeriesBySlug, listRelatedSeries, mediaByIds } from "@/lib/lessons";
 import { renderMarkdown } from "@/lib/markdown";
 import { youtubeThumbnailUrl } from "@/lib/youtube";
@@ -28,8 +29,8 @@ export async function lessonSeriesMetadata(seriesSlug: string, lessonSlug: strin
   const data = await load(seriesSlug, lessonSlug, previewRequested);
   if (!data) return { title: "השיעור אינו זמין", robots: { index: false, follow: false } };
   const { series, selected, preview } = data;
-  const title = selected ? `${selected.title} – ${series.title}` : series.seoTitle || series.title;
-  const description = selected?.summary || series.seoDescription || series.summary;
+  const title = selected ? `${selected.title} – ${series.title}` : series.title;
+  const description = selected ? selected.summary || series.summary || selected.title : series.summary || series.title;
   const path = selected && lessonSlug ? `/שיעורי-תורה/${series.slug}/${selected.slug}` : `/שיעורי-תורה/${series.slug}`;
   return {
     title,
@@ -80,7 +81,7 @@ export default async function LessonSeriesPage({
           {series.summary ? <p className="mt-4 text-lg leading-8">{series.summary}</p> : null}
           <p className="mt-4 text-sm text-muted">
             {lessons.length === 1 ? "שיעור אחד זמין" : `${lessons.length} שיעורים זמינים`}
-            {series.speaker ? ` · ${series.speaker}` : ""}
+            {` · ${LESSON_SPEAKER}`}
           </p>
           {body ? <div className="prose-site mt-6 leading-8" dangerouslySetInnerHTML={{ __html: body }} /> : null}
         </div>

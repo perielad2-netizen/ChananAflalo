@@ -15,11 +15,8 @@ export type SeriesDraft = {
   summary: string;
   body: string;
   categoryId: string;
-  speaker: string;
   sortOrder: number;
   featured: boolean;
-  seoTitle: string;
-  seoDescription: string;
   slug: string;
   coverUrl: string;
   status: "DRAFT" | "PUBLISHED";
@@ -87,10 +84,6 @@ export function SeriesForm({ series, categories }: { series: SeriesDraft | null;
           <div className="mt-3 aspect-video w-full max-w-sm overflow-hidden rounded-2xl"><CoverImage src={series.coverUrl} /></div>
         ) : null}
       </div>
-      <label className="block">
-        <span className="text-sm text-navy">שם מוסר השיעור</span>
-        <input name="speaker" maxLength={120} defaultValue={series?.speaker ?? ""} className="mt-2 h-11 w-full border border-line bg-white px-3" />
-      </label>
       <label className="block max-w-xs">
         <span className="text-sm text-navy">סדר תצוגה</span>
         <input name="sortOrder" type="number" min={0} max={9999} defaultValue={series?.sortOrder ?? 0} className="mt-2 h-11 w-full border border-line bg-white px-3" />
@@ -99,17 +92,6 @@ export function SeriesForm({ series, categories }: { series: SeriesDraft | null;
         <input type="checkbox" name="featured" defaultChecked={series?.featured ?? false} />
         <span>הצגה בעמוד הבית</span>
       </label>
-      <fieldset className="space-y-4 rounded-2xl border border-line p-4">
-        <legend className="px-2 text-sm text-navy">הגדרות SEO</legend>
-        <label className="block">
-          <span className="text-sm text-navy">כותרת למנועי חיפוש</span>
-          <input name="seoTitle" maxLength={180} defaultValue={series?.seoTitle ?? ""} className="mt-2 h-11 w-full border border-line bg-white px-3" />
-        </label>
-        <label className="block">
-          <span className="text-sm text-navy">תיאור למנועי חיפוש</span>
-          <textarea name="seoDescription" rows={3} maxLength={300} defaultValue={series?.seoDescription ?? ""} className="mt-2 w-full border border-line bg-white px-3 py-2 leading-7" />
-        </label>
-      </fieldset>
     </>
   );
 

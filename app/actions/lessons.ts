@@ -8,6 +8,7 @@ import { readText, type FormState } from "@/lib/forms";
 import { parseDuration } from "@/lib/format";
 import { saveImage } from "@/lib/media";
 import { isSafeSlug, slugify } from "@/lib/security";
+import { LESSON_SPEAKER, seriesSearchText } from "@/lib/lesson-rules";
 import { isYoutubeId, parseYoutubeUrl } from "@/lib/youtube";
 
 function refreshLessons(slug?: string) {
@@ -76,9 +77,7 @@ export async function saveSeries(_previous: FormState, formData: FormData): Prom
   if (title.length < 2) return { ok: false, message: "יש להזין שם לסדרת השיעורים." };
   const summary = readText(formData, "summary", 500);
   const body = readText(formData, "body", 20_000);
-  const speaker = readText(formData, "speaker", 120);
-  const seoTitle = readText(formData, "seoTitle", 180);
-  const seoDescription = readText(formData, "seoDescription", 300);
+  const search = seriesSearchText(title, summary);
   const categoryId = readText(formData, "categoryId", 40);
   const category = await lessonCategory(categoryId);
   if (category === undefined) return { ok: false, message: "הקטגוריה אינה שייכת לשיעורי תורה." };
@@ -101,9 +100,9 @@ export async function saveSeries(_previous: FormState, formData: FormData): Prom
     title,
     summary,
     body,
-    speaker,
-    seoTitle,
-    seoDescription,
+    speaker: LESSON_SPEAKER,
+    seoTitle: search.seoTitle,
+    seoDescription: search.seoDescription,
     categoryId: category?.id ?? null,
     sortOrder,
     featured,
@@ -154,12 +153,11 @@ export async function duplicateSeries(formData: FormData) {
         body: source.body,
         categoryId: source.categoryId,
         coverMediaId: source.coverMediaId,
-        speaker: source.speaker,
+        speaker: LESSON_SPEAKER,
         sortOrder: source.sortOrder,
         featured: false,
         status: "DRAFT",
-        seoTitle: source.seoTitle,
-        seoDescription: source.seoDescription,
+        ...seriesSearchText(title, source.summary),
         publishedAt: null,
       },
     });

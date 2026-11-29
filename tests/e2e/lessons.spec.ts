@@ -55,9 +55,26 @@ test("administrator manages a torah lesson series without a rebuild", async ({ p
   await page.getByRole("link", { name: "שיעורי תורה" }).click();
   await expect(page.getByRole("heading", { name: "שיעורי תורה" })).toBeVisible();
   await page.screenshot({ path: "docs/screenshots/lessons-admin.png", fullPage: true });
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const placed = await page.evaluate(() => {
+      const button = [...document.querySelectorAll("a")].find((item) => item.textContent?.includes("יצירת סדרת שיעורים"));
+      const heading = [...document.querySelectorAll("h1")].find((item) => item.textContent === "שיעורי תורה");
+      if (!button || !heading) return null;
+      const buttonBox = button.getBoundingClientRect();
+      const headingBox = heading.getBoundingClientRect();
+      return { gap: Math.abs(buttonBox.right - headingBox.right), above: buttonBox.bottom <= headingBox.top + 1, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
+    });
+    expect(placed?.above).toBe(true);
+    expect(placed?.gap ?? 99).toBeLessThan(8);
+    expect(placed?.overflow).toBe(false);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
 
   await page.getByRole("link", { name: "יצירת סדרת שיעורים" }).click();
   await expect(page.getByRole("heading", { name: "סדרת שיעורים חדשה" })).toBeVisible();
+  await expect(page.getByLabel("שם מוסר השיעור")).toHaveCount(0);
+  await expect(page.getByText("הגדרות SEO")).toHaveCount(0);
   await page.screenshot({ path: "docs/screenshots/lessons-create.png", fullPage: true });
   await page.getByLabel("שם סדרת השיעורים").fill("הלכה ורפואה");
   await page.getByLabel("תיאור קצר").fill("סדרת בדיקה מבודדת לניהול שיעורי תורה.");
@@ -86,6 +103,21 @@ test("administrator manages a torah lesson series without a rebuild", async ({ p
   await page.getByRole("button", { name: "שמירת השיעורים" }).click();
   await expect(page.getByRole("heading", { name: "שיעור ראשון" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "שיעור חמישי" })).toBeVisible();
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const placed = await page.evaluate(() => {
+      const button = [...document.querySelectorAll("button")].find((item) => item.textContent?.includes("הוספת מספר סרטונים"));
+      const heading = [...document.querySelectorAll("h2")].find((item) => item.textContent === "שיעורי הסדרה");
+      if (!button || !heading) return null;
+      const buttonBox = button.getBoundingClientRect();
+      const headingBox = heading.getBoundingClientRect();
+      return { gap: Math.abs(buttonBox.right - headingBox.right), below: buttonBox.top >= headingBox.bottom - 1, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
+    });
+    expect(placed?.below).toBe(true);
+    expect(placed?.gap ?? 99).toBeLessThan(8);
+    expect(placed?.overflow).toBe(false);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
 
   const fifth = page.locator("article", { has: page.getByRole("heading", { name: "שיעור חמישי" }) });
   await fifth.getByText("עריכת השיעור").click();
@@ -145,6 +177,8 @@ test("administrator manages a torah lesson series without a rebuild", async ({ p
   await expect(page.getByText("5 שיעורים זמינים")).toBeVisible();
   await page.getByRole("link", { name: "לצפייה בשיעורים" }).first().click();
   await expect(page.getByRole("heading", { name: "הלכה ורפואה" })).toBeVisible();
+  await expect(page.getByText("5 שיעורים זמינים · הרב חנן אפללו")).toBeVisible();
+  await expect(page).toHaveTitle(/הלכה ורפואה/);
   await expect(page.locator("iframe")).toHaveCount(0);
   await page.getByRole("button", { name: "הפעלת השיעור" }).click();
   await expect(page.locator("iframe")).toHaveCount(1);
