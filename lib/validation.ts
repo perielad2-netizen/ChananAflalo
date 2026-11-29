@@ -7,6 +7,7 @@ export type InquiryInput = {
   name: string;
   contact: string;
   topic: string;
+  message: string;
   preferredMethod: ContactMethod;
   consent: true;
 };
@@ -24,6 +25,7 @@ export function parseInquiry(input: Record<string, string>) {
   const name = (input.name ?? "").trim().replace(/\s+/g, " ");
   const contact = (input.contact ?? "").trim();
   const topic = (input.topic ?? "").trim();
+  const message = (input.message ?? "").trim();
   const preferredMethod = input.preferredMethod ?? "";
   const company = (input.company ?? "").trim();
 
@@ -32,6 +34,7 @@ export function parseInquiry(input: Record<string, string>) {
   else if (name.length > 80) errors.name = "השם ארוך מדי.";
   if (!isContact(contact)) errors.contact = "יש להזין מספר טלפון או כתובת דוא״ל תקינים.";
   if (topic.length > 80) errors.topic = "התחום ארוך מדי.";
+  if (message.length > 4000) errors.message = "ההודעה ארוכה מדי.";
   if (preferredMethod !== "PHONE" && preferredMethod !== "EMAIL" && preferredMethod !== "EITHER") {
     errors.preferredMethod = "יש לבחור אופן יצירת קשר.";
   }
@@ -44,6 +47,7 @@ export function parseInquiry(input: Record<string, string>) {
       name,
       contact,
       topic,
+      message,
       preferredMethod: preferredMethod as ContactMethod,
       consent: true as const,
     },

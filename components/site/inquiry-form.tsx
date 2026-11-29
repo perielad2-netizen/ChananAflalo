@@ -25,6 +25,11 @@ export function InquiryForm({ topics }: { topics: string[] }) {
       <Field label="שם" name="name" error={state.errors.name} autoComplete="name" />
       <Field label="מספר טלפון או כתובת דוא״ל" name="contact" error={state.errors.contact} autoComplete="tel" />
       <div>
+        <label htmlFor="message" className="block text-sm text-navy">ההודעה</label>
+        <textarea id="message" name="message" rows={6} aria-invalid={state.errors.message ? true : undefined} placeholder="כתבו כאן את הפנייה. היא נשלחת מתוך האתר." className={`mt-2 w-full border-b bg-transparent py-2 text-base leading-7 outline-none ${state.errors.message ? "border-danger" : "border-line"}`} />
+        {state.errors.message ? <p className="mt-2 text-sm text-danger">{state.errors.message}</p> : null}
+      </div>
+      <div>
         <label htmlFor="topic" className="block text-sm text-navy">תחום הפנייה <span className="text-muted">(רשות)</span></label>
         <select id="topic" name="topic" defaultValue="" className="mt-2 h-12 w-full border-b border-line bg-transparent text-base">
           <option value="">בחירה</option>
@@ -52,7 +57,7 @@ export function InquiryForm({ topics }: { topics: string[] }) {
       </fieldset>
       <label className="flex items-start gap-3 text-sm leading-7">
         <input className="mt-2" type="checkbox" name="consent" value="yes" />
-        <span>אני מאשר/ת את <Link className="underline" href="/מדיניות-פרטיות">מדיניות הפרטיות</Link> ומבין/ה שבשלב זה נמסרים רק פרטי קשר.</span>
+        <span>אני מאשר/ת את <Link className="underline" href="/מדיניות-פרטיות">מדיניות הפרטיות</Link> ומבין/ה שההודעה נשמרת אצל המנהל ואינה מתפרסמת באתר.</span>
       </label>
       {state.errors.consent ? <p className="text-sm text-danger">{state.errors.consent}</p> : null}
       <button type="submit" disabled={pending} className="focus-gold h-12 w-full bg-navy px-6 text-ivory disabled:opacity-70 sm:w-auto">

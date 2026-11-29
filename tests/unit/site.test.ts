@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { renderMarkdown } from "@/lib/markdown";
 import { readNav, sectionKeyForPath, visibleNav } from "@/lib/nav";
 import { contrastRatio, embedSrc, isRateLimited, isSafeSlug, passwordIssues, robotsFor, safeAdminPath, sameOrigin, slugify } from "@/lib/security";
+import { inquiryLetter, readSmtpConfig } from "@/lib/mail";
 import { isContact, parseInquiry } from "@/lib/validation";
 
 describe("inquiry validation", () => {
@@ -20,6 +21,7 @@ describe("inquiry validation", () => {
         name: "דנה לוי",
         contact: "050-1234567",
         topic: "נושא אישי – אבקש לפרט בשיחה",
+        message: "",
         preferredMethod: "PHONE",
         consent: true,
       });
@@ -40,6 +42,30 @@ describe("inquiry validation", () => {
   it("does not treat a honeypot submission as success", () => {
     const result = parseInquiry({ name: "דנה לוי", contact: "dana@example.com", preferredMethod: "EMAIL", consent: "yes", company: "bot" });
     expect(result.ok).toBe(false);
+  });
+
+  it("keeps a message written on the site and rejects one that is too long", () => {
+    const ok = parseInquiry({ name: "דנה לוי", contact: "dana@example.com", message: "שלום, אבקש לחזור אליי.", preferredMethod: "EMAIL", consent: "yes", company: "" });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) expect(ok.data.message).toBe("שלום, אבקש לחזור אליי.");
+    const tooLong = parseInquiry({ name: "דנה לוי", contact: "050-1234567", message: "א".repeat(4001), preferredMethod: "PHONE", consent: "yes", company: "" });
+    expect(tooLong.ok).toBe(false);
+    if (!tooLong.ok) expect(tooLong.errors.message).toBeTruthy();
+  });
+
+  it("builds the site message and requires complete mail parameters", () => {
+    const letter = inquiryLetter({ name: "דנה לוי", contact: "050-1234567", topic: "", message: "שלום מהאתר", preferredMethod: "PHONE" });
+    expect(letter.subject).toBe("פנייה חדשה מהאתר");
+    expect(letter.text).toContain("שלום מהאתר");
+    expect(letter.text).toContain("טלפון");
+    expect(readSmtpConfig({})).toBeNull();
+    expect(readSmtpConfig({
+      SMTP_HOST: "smtp.gmail.com",
+      SMTP_USER: "chanan.aflalo@gmail.com",
+      SMTP_PASSWORD: "app-password",
+      SMTP_FROM: "chanan.aflalo@gmail.com",
+    })?.port).toBe(587);
+    expect(readSmtpConfig({ SMTP_HOST: "smtp.gmail.com", SMTP_USER: "not-an-email", SMTP_PASSWORD: "app-password" })).toBeNull();
   });
 
   it("recognizes email and phone", () => {

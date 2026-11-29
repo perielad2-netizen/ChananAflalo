@@ -19,6 +19,7 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
         <div><dt className="text-muted">פרטי קשר</dt><dd>{inquiry.contact}</dd></div>
         <div><dt className="text-muted">תחום</dt><dd>{inquiry.topic || "לא צוין"}</dd></div>
         <div><dt className="text-muted">אופן קשר</dt><dd>{METHOD_LABELS[inquiry.preferredMethod]}</dd></div>
+        <div><dt className="text-muted">ההודעה</dt><dd className="whitespace-pre-wrap break-words">{inquiry.message || "לא נכתבה הודעה."}</dd></div>
       </dl>
       <div className="mt-6">
         <AdminForm action={updateInquiry}>

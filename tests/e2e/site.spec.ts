@@ -54,6 +54,7 @@ test("contact form validates and stores a minimal callback", async ({ page }) =>
   await expect(page.getByText("יש להזין שם.")).toBeVisible();
   await page.getByLabel("שם").fill("בדיקת מערכת");
   await page.getByLabel("מספר טלפון או כתובת דוא״ל").fill("0501234567");
+  await page.getByLabel("ההודעה", { exact: true }).fill("הודעת בדיקה מתוך האתר");
   await page.getByLabel("תחום הפנייה (רשות)").selectOption({ label: "נושא אישי – אבקש לפרט בשיחה" });
   await page.getByLabel("טלפון", { exact: true }).check();
   await page.getByRole("checkbox", { name: /מדיניות הפרטיות/ }).check();
@@ -61,6 +62,17 @@ test("contact form validates and stores a minimal callback", async ({ page }) =>
   await expect(page.getByRole("status")).toHaveText("פנייתך התקבלה. ניצור עמך קשר בהתאם לפרטים שמסרת.");
   await page.goto("/שאלות-ותשובות?q=בדיקת");
   await expect(page.getByText("בדיקת מערכת")).toHaveCount(0);
+  await expect(page.getByText("הודעת בדיקה מתוך האתר")).toHaveCount(0);
+  const { email, password } = credentials();
+  await page.goto("/admin/login");
+  await page.getByLabel("דוא״ל").fill(email);
+  await page.getByLabel("סיסמה").fill(password);
+  await page.getByRole("button", { name: "כניסה" }).click();
+  await expect(page.getByRole("heading", { name: "לוח בקרה" })).toBeVisible();
+  await page.goto("/admin/inquiries");
+  await page.getByRole("link", { name: /בדיקת מערכת/ }).first().click();
+  await expect(page.getByText("הודעת בדיקה מתוך האתר")).toBeVisible();
+  await expect(page.getByText("0501234567")).toBeVisible();
 });
 
 test("draft articles and the admin area stay private", async ({ page }) => {

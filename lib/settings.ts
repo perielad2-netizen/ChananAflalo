@@ -55,12 +55,12 @@ export function defaultSettings(): Settings {
     siteName: "הרב חנן אפללו",
     subtitle: "בית הוראה ובית דין",
     tagline: "הלכה, רפואה ומשפט – מתוך אחריות, רגישות ומסורת",
-    phone: "",
-    email: "",
+    phone: "053-4259491",
+    email: "chanan.aflalo@gmail.com",
     whatsapp: "",
     address: "",
-    showPhone: false,
-    showEmail: false,
+    showPhone: true,
+    showEmail: true,
     showWhatsapp: false,
     heroTitle: "בית הוראה ובית דין – הרב חנן אפללו",
     heroBody:
@@ -70,7 +70,7 @@ export function defaultSettings(): Settings {
       "הרב חנן אפללו עוסק בבירור שאלות הלכתיות במגוון תחומי החיים, בדגש על סוגיות הלכתיות הנוגעות לרפואה, טהרת המשפחה, חיי אישות ודיני ממונות ואבן העזר.",
     inquiryTitle: "יש לכם שאלה הלכתית?",
     inquiryIntro:
-      "ניתן לפנות לבית ההוראה לבירור בנושאים השונים. בפניות הנוגעות לנושאים אישיים ורגישים, מומלץ למסור בשלב הראשון רק את הפרטים הדרושים ליצירת קשר.",
+      "ניתן לכתוב את הפנייה כאן באתר, בלי לפתוח תוכנת דוא״ל או טלפון. בפניות הנוגעות לנושאים אישיים ורגישים, מומלץ לכתוב רק את מה שנדרש למענה.",
     footerNote: "המענה ניתן לפי סדר הפניות ובתיאום. אין באתר הבטחה למענה מיידי.",
     seoTitle: "הרב חנן אפללו – בית הוראה ובית דין",
     seoDescription:

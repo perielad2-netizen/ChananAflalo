@@ -183,6 +183,7 @@ model Inquiry {
   name            String
   contact         String
   topic           String        @default("")
+  message         String        @default("")
   preferredMethod ContactMethod
   consent         Boolean
   status          InquiryStatus @default(NEW)

@@ -7,6 +7,7 @@ import { countRecentInquiries } from "@/lib/content";
 import { clientAddress, hashWithSalt, isRateLimited, sameOrigin } from "@/lib/security";
 import { getSettings } from "@/lib/settings";
 import { type InquiryState } from "@/lib/forms";
+import { deliverInquiry } from "@/lib/mail";
 import { parseInquiry } from "@/lib/validation";
 
 const WINDOW_MS = 60 * 60 * 1000;
@@ -21,6 +22,7 @@ export async function submitInquiry(_previous: InquiryState, formData: FormData)
     name: String(formData.get("name") ?? ""),
     contact: String(formData.get("contact") ?? ""),
     topic: String(formData.get("topic") ?? ""),
+    message: String(formData.get("message") ?? ""),
     preferredMethod: String(formData.get("preferredMethod") ?? ""),
     consent: formData.get("consent") === "yes" ? "yes" : "",
     company: String(formData.get("company") ?? ""),
@@ -47,11 +49,20 @@ export async function submitInquiry(_previous: InquiryState, formData: FormData)
         name: parsed.data.name,
         contact: parsed.data.contact,
         topic: parsed.data.topic,
+        message: parsed.data.message,
         preferredMethod: parsed.data.preferredMethod,
         consent: true,
         ipHash,
         contactHash,
       },
+    });
+    await deliverInquiry({
+      to: settings.email,
+      name: parsed.data.name,
+      contact: parsed.data.contact,
+      topic: parsed.data.topic,
+      message: parsed.data.message,
+      preferredMethod: parsed.data.preferredMethod,
     });
   } catch {
     logEvent("inquiry_failed");

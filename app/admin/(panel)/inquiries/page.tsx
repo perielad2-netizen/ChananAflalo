@@ -7,7 +7,7 @@ export default async function InquiriesPage() {
   return (
     <main>
       <h1 className="font-serif text-4xl text-navy">פניות</h1>
-      <p className="mt-3 max-w-2xl leading-8 text-muted">המידע חסוי ואינו גלוי באתר הציבורי. אין לשלוח את תוכן הפנייה בדוא״ל, בוואטסאפ או לכלי מעקב.</p>
+      <p className="mt-3 max-w-2xl leading-8 text-muted">המידע חסוי ואינו גלוי באתר הציבורי. אין להעביר את תוכן הפנייה לוואטסאפ או לכלי מעקב.</p>
       {inquiries.length === 0 ? <p className="mt-8 border border-line bg-white px-4 py-6">אין פניות.</p> : null}
       <ul className="mt-6 divide-y divide-line border-y border-line bg-white">
         {inquiries.map((inquiry) => (
