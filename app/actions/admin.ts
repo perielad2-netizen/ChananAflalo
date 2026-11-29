@@ -291,7 +291,11 @@ export async function deleteMedia(formData: FormData) {
   const media = await db.media.findUnique({ where: { id: readText(formData, "id", 40) } });
   if (!media) redirect("/admin/media");
   await db.siteSettings.updateMany({ where: { portraitMediaId: media.id }, data: { portraitMediaId: null } });
+  await db.siteSettings.updateMany({ where: { homeBooksMediaId: media.id }, data: { homeBooksMediaId: null } });
   await db.article.updateMany({ where: { coverMediaId: media.id }, data: { coverMediaId: null } });
+  await db.book.updateMany({ where: { coverMediaId: media.id }, data: { coverMediaId: null } });
+  await db.lessonSeries.updateMany({ where: { coverMediaId: media.id }, data: { coverMediaId: null } });
+  await db.lesson.updateMany({ where: { thumbnailMediaId: media.id }, data: { thumbnailMediaId: null } });
   await removeStoredFile(media.storedName);
   await db.media.delete({ where: { id: media.id } });
   refresh();
