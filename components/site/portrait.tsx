@@ -13,8 +13,6 @@ export function Portrait({ src, alt }: { src?: string | null; alt?: string }) {
     <figure className="flex aspect-[4/5] flex-col items-center justify-center border border-line bg-ivory px-6 text-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/brand/logo-given-vertical.png" alt="" className="w-full max-w-xs" />
-      <figcaption className="mt-6 font-serif text-2xl text-navy">מקום שמור לתצלום</figcaption>
-      <p className="mt-3 text-sm leading-7 text-muted">התצלום יתווסף לאחר קבלת תמונה מקורית של הרב חנן אפללו. אין באתר דיוקן מומצא.</p>
     </figure>
   );
 }
