@@ -25,8 +25,8 @@ export function InquiryForm({ topics }: { topics: string[] }) {
       <Field label="שם" name="name" error={state.errors.name} autoComplete="name" />
       <Field label="דוא״ל" name="contact" error={state.errors.contact} autoComplete="email" />
       <div>
-        <label htmlFor="message" className="block text-sm text-navy">ההודעה</label>
-        <textarea id="message" name="message" rows={6} aria-invalid={state.errors.message ? true : undefined} placeholder="כתבו כאן את הפנייה. היא נשלחת מתוך האתר." className={`mt-2 w-full border-b bg-transparent py-2 text-base leading-7 outline-none ${state.errors.message ? "border-danger" : "border-line"}`} />
+        <label htmlFor="message" className="block text-sm text-navy">תוכן ההודעה</label>
+        <textarea id="message" name="message" rows={6} aria-invalid={state.errors.message ? true : undefined} className={`mt-2 w-full border-b bg-transparent py-2 text-base leading-7 outline-none ${state.errors.message ? "border-danger" : "border-line"}`} />
         {state.errors.message ? <p className="mt-2 text-sm text-danger">{state.errors.message}</p> : null}
       </div>
       <div>

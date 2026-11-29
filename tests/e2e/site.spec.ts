@@ -60,7 +60,7 @@ test("contact form validates and stores a minimal callback", async ({ page }) =>
   await expect(page.getByText("יש להזין שם.")).toBeVisible();
   await page.getByLabel("שם").fill("בדיקת מערכת");
   await page.getByLabel("דוא״ל", { exact: true }).fill("visitor@example.com");
-  await page.getByLabel("ההודעה", { exact: true }).fill("הודעת בדיקה מתוך האתר");
+  await page.getByLabel("תוכן ההודעה", { exact: true }).fill("הודעת בדיקה מתוך האתר");
   await page.getByLabel("תחום הפנייה (רשות)").selectOption({ label: "נושא אישי – אבקש לפרט בשיחה" });
   await page.getByRole("checkbox", { name: /מדיניות הפרטיות/ }).check();
   await page.getByRole("button", { name: "שליחת פנייה אישית" }).click();
